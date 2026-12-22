@@ -1489,7 +1489,7 @@ html body .lp-about-more:hover{color:#A8505A}
       <h2>שאלות נפוצות</h2>
       <details class="more-info"><summary><span>איך הספר מגיע אליי?</span><span class="plus" aria-hidden="true">+</span></summary><div class="more-body"><p>אחרי ההזמנה אביחי חוזר אליך לתיאום הדרך הנוחה: משלוח לכתובת שמסרת, או איסוף עצמי מחדרה בכל עת.</p></div></details>
       <details class="more-info"><summary><span>איך משלמים?</span><span class="plus" aria-hidden="true">+</span></summary><div class="more-body"><p>התשלום במעמד המסירה: מזומן, Bit, PayBox או PayPal. מי שמעדיף לשלם מראש באשראי יכול <a href="https://pay.grow.link/MTA3MzI5~e4ce2648cb03857ef64866ffb3d9719e-NDI3OTQ2MQ" target="_blank" rel="noopener">לשלם ב-Grow</a>.</p></div></details>
-      <details class="more-info"><summary><span>כמה עולה הספר?</span><span class="plus" aria-hidden="true">+</span></summary><div class="more-body"><p>89 &#8362; לעותק. אפשר להזמין עד 5 עותקים בהזמנה אחת.</p></div></details>
+      <details class="more-info"><summary><span>כמה עולה הספר?</span><span class="plus" aria-hidden="true">+</span></summary><div class="more-body"><p>89 &#8362; לעותק.</p></div></details>
       <details class="more-info"><summary><span>מי הוציא את הספר?</span><span class="plus" aria-hidden="true">+</span></summary><div class="more-body"><p>הספר הוצא לאור בהוצאה פרטית: בית לאה הוצאה לאור, שהוקמה כזיכרון על שם אמו ז״ל של אביחי. לכן שיווק הספר והפצתו נעשים על ידי המחבר ואנשים מטעמו.</p></div></details>
     </div>
   </section>
@@ -1591,7 +1591,7 @@ html body .lp-about-more:hover{color:#A8505A}
               <div class="field"><label for="oAddr">כתובת למשלוח *</label><input type="text" id="oAddr" required autocomplete="street-address" placeholder="רחוב, מספר בית ועיר"></div>
             </div>
             <div class="order-row">
-              <div class="field"><label for="oQty">מספר עותקים *</label><select id="oQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+              <div class="field"><label for="oQty">מספר עותקים *</label><input id="oQty" type="number" min="1" step="1" value="1" inputmode="numeric" required></div>
               <div class="field"><label for="oPay">אופן תשלום *</label><select id="oPay"><option>מזומן במעמד המסירה</option><option>Bit במעמד המסירה</option><option>PayBox במעמד המסירה</option><option>PayPal במעמד המסירה</option></select></div>
             </div>
             <div class="field"><label for="oNotes">הערות ובקשות</label><input type="text" id="oNotes"></div>
@@ -1665,17 +1665,19 @@ html body .lp-about-more:hover{color:#A8505A}
   document.querySelectorAll('[data-order]').forEach(function(b){ b.addEventListener('click',function(){ st.textContent=''; dlg.showModal(); }); });
   document.getElementById('orderClose').addEventListener('click',function(){ dlg.close(); });
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
-  qty.addEventListener('change',function(){ tot.textContent=(89*Number(qty.value))+' \u20AA'; });
+  function upd(){ var n=parseInt(qty.value,10); tot.textContent=(n>0?89*n:89)+' \u20AA'; } qty.addEventListener('input',upd); qty.addEventListener('change',upd);
   function v(id){ return document.getElementById(id).value.trim(); }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var name=v('oName'), phone=v('oPhone'), email=v('oEmail'), addr=v('oAddr');
+    var n=parseInt(qty.value,10);
+    if(!(n>=1)){ st.textContent='נא לרשום כמה עותקים (1 ומעלה).'; st.dataset.state='err'; return; }
     if(!name||!phone||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!addr){
       st.textContent='נא למלא שם, טלפון, מייל תקין וכתובת.'; st.dataset.state='err'; return;
     }
     var d=new FormData();
     d.append('entry.818897890',name); d.append('entry.798496674',phone); d.append('entry.908037612',email);
-    d.append('entry.264164700',qty.value); d.append('entry.1090207772',addr);
+    if(n<=5){ d.append('entry.264164700',String(n)); } else { d.append('entry.264164700','__other_option__'); d.append('entry.264164700.other_option_response',String(n)); } d.append('entry.1090207772',addr);
     d.append('entry.2037270351',document.getElementById('oPay').value); d.append('entry.733734204',v('oNotes'));
     var btn=f.querySelector('button'); btn.disabled=true; st.textContent='שולח...'; st.dataset.state='';
     fetch(GF,{method:'POST',mode:'no-cors',body:d}).then(function(){
