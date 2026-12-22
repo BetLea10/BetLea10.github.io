@@ -978,6 +978,11 @@ html body header.site .brand-mark .bm-text{align-self:center !important}
 <style>/* solid top bar: no see-through blur, so scrolled content does not show as smudges */
 html body header.site{background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important}
 </style>
+<style>/* footer social icons: fixed round circles, icon centred, never squeezed or overlapping on phones */
+html body .footer-social{display:flex !important; flex-wrap:wrap !important; gap:10px !important; align-items:center !important}
+html body .footer-social > .icon-btn{flex:0 0 40px !important; width:40px !important; height:40px !important; min-width:40px !important; max-width:40px !important; aspect-ratio:1/1 !important; padding:0 !important; margin:0 !important; box-sizing:border-box !important; display:grid !important; place-items:center !important; border-radius:50% !important; line-height:0 !important; overflow:hidden !important}
+html body .footer-social > .icon-btn svg{display:block !important; width:18px !important; height:18px !important; margin:0 !important}
+</style>
 </head>
 <body>
 
