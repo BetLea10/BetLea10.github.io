@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-page="videos">
 <head>
+<script>/* light mode only */document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("betlea-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>הסכתים, וידאוקאסטים וסרטונים | בית לא"ה</title>
@@ -19,7 +20,7 @@
   --accent:#D77C84; --accent-ink:#8C3C44;
   --border:#DCE6E1; --shadow:rgba(2,61,39,.10);
   --focus:#1979C9;
-  --font-display:'Fredoka','Heebo','Segoe UI',sans-serif;
+  --font-display:'Heebo','Segoe UI',sans-serif;
   --font-body:'Varela Round','Heebo','Segoe UI',system-ui,sans-serif;
   --font-ui:'Heebo','Segoe UI',system-ui,sans-serif;
   --radius-sm:10px; --radius-md:18px; --radius-lg:30px;
@@ -507,24 +508,492 @@ h2 + .lead, h2 + p{margin-top:0}
 .about-close{margin-top:24px}
 footer{padding-block:40px 24px}
 </style>
+<style>
+/* ===== שיפורי עיצוב, 16.12.2026 ===== */
+/* 1. no small labels above titles (elements stay, so the sheet keys still work) */
+.eyebrow{display:none !important}
+section{padding-block:clamp(36px,4.5vw,64px)}
+h2{margin-bottom:.3em}
+/* 2. menu: one clean row, "contact" as a button */
+@media (min-width:961px){
+  .header-row{gap:20px}
+  nav.main-nav{flex-wrap:nowrap; max-width:none; gap:2px; flex:1; justify-content:center}
+  nav.main-nav a{background:none; border:0; border-radius:999px; min-height:40px; padding:.45em .8em; font-size:.95rem; color:var(--fg)}
+  nav.main-nav a:hover{background:var(--bg-soft); color:var(--brand)}
+  nav.main-nav a[aria-current="page"]{background:none; color:var(--brand); box-shadow:inset 0 -2px 0 var(--accent); border-radius:0}
+  nav.main-nav a:last-child{background:var(--brand); color:var(--brand-contrast); padding-inline:1.2em; margin-inline-start:8px}
+  nav.main-nav a:last-child:hover{background:var(--brand-dark); color:var(--brand-contrast)}
+}
+@media (min-width:961px) and (max-width:1180px){
+  nav.main-nav a{font-size:.86rem; padding:.45em .55em}
+  .brand-mark img{height:54px}
+}
+@media (max-width:960px){
+  nav.main-nav a:last-child{background:var(--brand); color:var(--brand-contrast); border-color:var(--brand)}
+}
+</style>
+<style>
+/* 7. menu: bigger, soft tabs (half rectangles with rounded top corners) sitting on the header line */
+@media (min-width:961px){
+  .header-row{padding-block:8px 0; align-items:stretch}
+  .brand-mark{padding-bottom:8px; align-self:center}
+  .header-actions{align-self:center; padding-bottom:8px}
+  .brand-mark{flex-shrink:0}
+  .brand-mark img{min-width:110px}
+  nav.main-nav{align-self:flex-end; align-items:flex-end; gap:3px; margin-bottom:-1px; min-width:0}
+  nav.main-nav a{font-size:1.02rem; font-weight:600; color:var(--brand); background:var(--bg-soft); border:1px solid var(--border); border-bottom-color:transparent; border-radius:14px 14px 0 0; padding:.7em .8em .6em; min-height:0}
+  nav.main-nav a:hover{background:var(--surface-sage); color:var(--fg-on-sage); border-color:var(--surface-sage)}
+  nav.main-nav a[aria-current="page"]{background:var(--bg); color:var(--brand); border-color:var(--border); border-bottom-color:var(--bg); box-shadow:none; border-radius:14px 14px 0 0}
+  nav.main-nav a:last-child{background:var(--brand); color:var(--brand-contrast); border-color:var(--brand); padding-inline:1.2em; margin-inline-start:6px}
+  nav.main-nav a:last-child:hover{background:var(--brand-dark); color:var(--brand-contrast)}
+}
+@media (min-width:961px) and (max-width:1260px){
+  nav.main-nav a{font-size:.88rem; padding:.65em .55em .55em}
+}
+</style>
+<style>
+/* 9. menu tabs: all the same width and height */
+@media (min-width:961px){
+  nav.main-nav{flex:1; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; max-width:900px; margin-inline:auto}
+  nav.main-nav a{height:56px; padding:.3em .4em; white-space:normal; line-height:1.15; text-align:center; font-size:.98rem; margin:0}
+  nav.main-nav a:last-child{margin-inline-start:0; padding-inline:.4em}
+}
+@media (min-width:961px) and (max-width:1260px){
+  nav.main-nav a{font-size:.86rem; padding:.3em .25em}
+}
+</style>
+<style>
+/* 13. menu as a calm second row: light strip, bold text links, soft box on hover / current page */
+@media (min-width:961px){
+  .header-row{flex-wrap:wrap; align-items:center; padding-block:8px 0; row-gap:8px}
+  .brand-mark{padding-bottom:0}
+  .header-actions{padding-bottom:0}
+  nav.main-nav{order:3; flex:0 0 100%; max-width:none; margin:0; display:flex; justify-content:space-between; align-items:stretch; gap:0; align-self:auto;
+    background:var(--bg-soft); box-shadow:0 0 0 100vmax var(--bg-soft); clip-path:inset(0 -100vmax); border-top:1px solid var(--border)}
+  nav.main-nav a, nav.main-nav a:last-child{height:auto; flex:1 1 auto; background:transparent; border:0; border-radius:0; margin:0;
+    padding:.95em .6em; font-family:var(--font-ui); font-weight:700; font-size:1.02rem; color:var(--fg); white-space:nowrap; text-align:center}
+  nav.main-nav a:hover, nav.main-nav a:last-child:hover{background:var(--surface-sage); color:var(--fg-on-sage)}
+  nav.main-nav a[aria-current="page"]{background:var(--surface); color:var(--brand); box-shadow:none}
+  header.site{border-bottom:1px solid var(--border)}
+}
+@media (min-width:961px) and (max-width:1260px){
+  nav.main-nav a, nav.main-nav a:last-child{font-size:.9rem; padding:.9em .35em}
+}
+</style>
+<style>/* 15: ינשופים גדולים יותר */
+h3 .owl-badge{width:56px; height:56px; flex-shrink:0}
+h3 .owl-badge .owl-mark{width:34px; height:46px}
+.owl-card .owl-icon{width:84px; height:84px}
+.owl-card .owl-icon .owl-mark{width:48px; height:64px}
+</style>
+<style>/* 17: כל הכותרות הפנימיות עם ינשוף בגודל של "אביחי בן לאה" */
+h3:has(> .owl-badge){font-size:1.75rem; gap:14px; line-height:1.25}
+h3 > .owl-badge{width:72px; height:72px; flex-shrink:0}
+h3 > .owl-badge .owl-mark{width:44px; height:60px}
+</style>
+<style>/* 24: גלילה חלקה בלחיצה על התפריט */
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+</style>
+<!-- content-world bar (same as resources.html) -->
+<style>/* book page: its own menu look (dark green bar) */
+@media (min-width:900px){
+  nav.main-nav{background:var(--brand) !important; border-radius:0 0 18px 18px; padding:0 10px; gap:4px; align-items:center; display:flex !important; grid-template-columns:none}
+  nav.main-nav a{background:none !important; border:0 !important; border-radius:999px !important; color:#fff !important; font-weight:600; height:auto !important; min-height:0 !important; padding:.55em 1em !important; margin:8px 0 !important; flex:0 0 auto; transition:background .15s}
+  nav.main-nav a:hover{background:rgba(255,255,255,.14) !important}
+  nav.main-nav a[aria-current]{background:none !important}
+  nav.main-nav a.nav-back{font-weight:500; opacity:.85; font-size:.9rem !important}
+  nav.main-nav .nav-book-label{color:#B3D1C4; font-weight:700; font-size:.82rem; letter-spacing:.04em; padding:0 .8em 0 1em; margin-inline-start:.4em; border-inline-start:1px solid rgba(255,255,255,.3); line-height:1.6}
+  nav.main-nav a.nav-order{margin-inline-start:auto !important; background:#fff !important; color:var(--brand) !important; font-weight:700; padding:.55em 1.4em !important}
+  nav.main-nav a.nav-order:hover{background:#FBEFF0 !important}
+}
+@media (max-width:899px){ nav.main-nav .nav-book-label{display:none} }
+</style>
+<style>@media (min-width:900px){ nav.main-nav a, nav.main-nav a.nav-order{flex:0 0 auto !important; width:auto !important} .lp-hero{padding-top:30px} }</style>
+<style>/* book menu v2: soft pink bar, pink order pill */
+@media (min-width:900px){
+  nav.main-nav{background:#FBEFF0 !important; border:1px solid #F1D5D8; border-top:0; border-radius:0 0 18px 18px}
+  nav.main-nav a{color:#3c3c3c !important; font-weight:600}
+  nav.main-nav a:hover{background:rgba(215,124,132,.14) !important; color:#A8505A !important}
+  nav.main-nav a.nav-back{color:#7a6a6c !important; opacity:1}
+  nav.main-nav .nav-book-label{color:#A8505A; border-inline-start-color:#E9C3C7}
+  nav.main-nav a.nav-order{background:#D77C84 !important; color:#fff !important; box-shadow:0 4px 12px rgba(215,124,132,.35)}
+  nav.main-nav a.nav-order:hover{background:#C9656E !important; color:#fff !important}
+}
+</style>
+<style>@media (min-width:900px){ nav.main-nav{border:0 !important; border-radius:0 !important; box-shadow:0 0 0 100vmax #FBEFF0 !important; border-top:1px solid #F1D5D8 !important} }</style>
+<style>/* book menu v3: solid dark-pink band, white text, white order pill */
+@media (min-width:900px){
+  nav.main-nav{background:#B85F68 !important; box-shadow:0 0 0 100vmax #B85F68 !important; border-top:0 !important}
+  nav.main-nav a{color:#fff !important}
+  nav.main-nav a:hover{background:rgba(255,255,255,.16) !important; color:#fff !important}
+  nav.main-nav a.nav-back{color:#fff !important; opacity:.85}
+  nav.main-nav .nav-book-label{color:#FBE3E5; border-inline-start-color:rgba(255,255,255,.35)}
+  nav.main-nav a.nav-order{background:#fff !important; color:#A8505A !important; box-shadow:none}
+  nav.main-nav a.nav-order:hover{background:#FBEFF0 !important; color:#A8505A !important}
+}
+</style>
+<style>/* book menu v4: dark-pink bar only within the content width, like the green one */
+@media (min-width:900px){ nav.main-nav{box-shadow:0 0 0 100vmax var(--bg-soft) !important; border-radius:0 0 18px 18px !important} }
+</style>
+<style>@media (min-width:900px){ nav.main-nav a.nav-back{border-inline-end:1px solid rgba(255,255,255,.35); border-radius:0 !important; margin-inline-end:.4em !important} }</style>
+<style>/* back-to-site link stands out: green pill */
+@media (min-width:900px){
+  nav.main-nav a.nav-back{background:#025537 !important; color:#fff !important; opacity:1 !important; border:0 !important;
+    border-radius:999px !important; padding:.45em 1.05em !important; font-weight:700; flex:0 0 auto !important; width:auto !important}
+  nav.main-nav a.nav-back:hover{background:#013f29 !important}
+}
+</style>
+<style>@media (min-width:900px){
+  nav.main-nav a.nav-back{background:#D6E8DF !important; color:#025537 !important}
+  nav.main-nav a.nav-back:hover{background:#E8F2ED !important; color:#025537 !important}
+}</style>
+<style>@media (min-width:900px){ nav.main-nav a.nav-back{font-size:16.32px !important; padding:8.976px 22.848px !important; line-height:normal !important} }</style>
+<style>@media (min-width:900px){ nav.main-nav a.nav-back{height:37px !important; padding-top:0 !important; padding-bottom:0 !important; display:inline-flex !important; align-items:center; align-self:center; box-sizing:border-box} }</style>
+<style>/* back link: smaller, outline only */
+@media (min-width:900px){
+  nav.main-nav a.nav-back{background:transparent !important; color:#fff !important; border:1.5px solid rgba(255,255,255,.85) !important;
+    font-size:14.4px !important; font-weight:600; height:31px !important; padding:0 14px !important}
+  nav.main-nav a.nav-back:hover{background:rgba(255,255,255,.14) !important; color:#fff !important}
+}</style>
+<style>@media (min-width:900px){
+  nav.main-nav a.nav-back{border-color:#A6E3C4 !important; color:#B8EBD1 !important}
+  nav.main-nav a.nav-back:hover{background:rgba(214,232,223,.18) !important; color:#B8EBD1 !important}
+}</style>
+<style>/* resources page: book-style bar with the content categories */
+@media (max-width:899px){
+  nav.main-nav{grid-template-columns:1fr 1fr; gap:8px; padding:14px 16px 18px}
+  nav.main-nav a{justify-content:center; text-align:center}
+  nav.main-nav a.nav-back{grid-column:1 / -1; background:transparent !important; color:#A8505A !important; border:1.5px solid #D9A3A9 !important; font-weight:700}
+  nav.main-nav a.is-active{background:#B85F68 !important; color:#fff !important; border-color:#B85F68 !important}
+}
+@media (min-width:900px){
+  nav.main-nav{justify-content:space-between; flex-wrap:nowrap !important}
+  nav.main-nav a{padding:.5em .7em !important; font-size:.9rem !important}
+  nav.main-nav a.is-active{background:#fff !important; color:#A8505A !important}
+}
+@media (min-width:900px){  }
+@media (max-width:899px){
+  nav.main-nav a:last-child:not(.is-active){background:var(--bg-soft) !important; color:var(--brand) !important; border-color:var(--border) !important}
+}
+</style>
+<style>/* resources v2: green bar, big category title, tidy content */
+@media (min-width:900px){
+  html nav.main-nav{background:#025537 !important}
+  html nav.main-nav a:hover{background:rgba(255,255,255,.14) !important; color:#fff !important}
+  html nav.main-nav a.is-active{background:#fff !important; color:#025537 !important}
+  html nav.main-nav a.nav-back{border-color:#A6E3C4 !important; color:#B8EBD1 !important}
+  html nav.main-nav a.nav-back + a{margin-inline-start:6px !important}
+  html nav.main-nav{justify-content:flex-start; gap:6px}
+  html nav.main-nav a{padding:.5em 1em !important; font-size:.95rem !important}
+}
+@media (max-width:899px){
+  html nav.main-nav a.nav-back{color:#025537 !important; border-color:#9FCDB6 !important}
+  html nav.main-nav a.is-active{background:#025537 !important; color:#fff !important; border-color:#025537 !important}
+}
+.res-hero{text-align:center; max-width:760px; margin:0 auto}
+.res-eyebrow{font-family:var(--font-ui); font-weight:700; font-size:.9rem; color:#A8505A; letter-spacing:.03em; margin:0 0 .3em}
+.res-title{font-size:clamp(2.2rem,4.4vw,3.3rem); font-weight:800; color:var(--brand); margin:0 0 .25em; line-height:1.15}
+.res-desc{font-size:1.1rem; color:var(--fg-muted); margin:0 auto; max-width:620px}
+.res-page .folder-panel{margin-top:34px}
+.res-page .folder-panel[data-active="true"]{animation:resIn .35s ease}
+@keyframes resIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.res-page .resource-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:8px}
+.res-page .resource-card{padding:22px; border-radius:var(--radius-md); transition:border-color .2s, box-shadow .2s}
+.res-page .resource-card:hover{border-color:#B3D1C4; box-shadow:0 12px 26px -18px rgba(2,61,39,.45)}
+.res-page .resource-card h4{font-size:1.08rem; color:var(--brand)}
+.res-page .resource-card p{font-size:.93rem}
+.res-page .resource-card .r-link{font-size:.9rem}
+.res-page .file-group{border-radius:var(--radius-md); margin-top:12px}
+.res-page .file-group summary{padding:16px 20px; font-size:1.02rem}
+.res-page .file-group summary:hover{background:#F4F8F6}
+.res-page .file-group .fl-count{background:#EEF5F1; color:var(--brand); border-radius:999px; padding:.15em .7em}
+.res-page .fl-subject{font-size:1.35rem; font-weight:800; margin:34px 0 6px; padding-bottom:8px; border-bottom:2px solid #E2EEE8}
+.res-page .fl-subject:first-child{margin-top:0}
+.res-page .resource-empty{padding:40px 22px; font-size:1rem; background:var(--surface); border-radius:var(--radius-md)}
+.res-page{padding-bottom:clamp(48px,6vw,80px)}
+</style>
+<style>/* resources: page name instead of the site logo */
+.book-mark{display:flex; align-items:center; gap:12px; text-decoration:none}
+.bm-text{display:flex; flex-direction:column; line-height:1.15}
+.bm-title{font-size:1.45rem; font-weight:800; color:var(--brand)}
+.bm-sub{font-size:.85rem; font-weight:600; color:#A8505A; margin-top:3px}
+.res-mark{min-height:64px; padding-block:6px; gap:16px}
+.res-mark img{height:64px; width:auto; display:block}
+.res-mark .bm-title{padding-inline-start:16px; border-inline-start:1px solid var(--border)}
+@media (max-width:600px){.bm-title{font-size:1.15rem} .bm-sub{font-size:.75rem} .res-mark{min-height:52px} .res-mark img{height:46px} .res-mark .bm-title{padding-inline-start:10px}}
+</style>
+<style>/* content-world look: centered big green title, like resources.html */
+.blog-hero .wrap, .page-hero .wrap{text-align:center}
+.blog-hero h1, .page-hero h1{font-size:clamp(2.2rem,4.4vw,3.3rem); font-weight:800; color:var(--brand); line-height:1.15}
+.blog-hero .lead, .page-hero .lead, .blog-hero h1, .page-hero h1{margin-inline:auto}
+.blog-hero .topic-row, .page-hero .platforms{justify-content:center}
+.blog-hero .eyebrow, .page-hero .eyebrow{justify-content:center}
+</style>
+<style>/* content-world bar: everything fits - tighter items, wraps to a 2nd row on narrow screens */
+@media (min-width:900px){
+  nav.main-nav{flex-wrap:wrap !important; justify-content:center !important; row-gap:0 !important; column-gap:2px !important; padding:4px 10px !important}
+  html[data-page] body nav.main-nav a{padding:.5em .62em !important; font-size:.9rem !important; margin:5px 0 !important}
+  nav.main-nav{justify-content:space-between !important}
+  html[data-page] body nav.main-nav a.nav-back{margin:5px 0 5px 6px !important}
+}
+</style>
+<style>/* content-world header title sits a bit lower */
+.res-mark .bm-title{position:relative; top:8px}
+</style>
+<style>/* lively category header */
+.res-hero{position:relative; overflow:hidden; max-width:none !important; background:linear-gradient(160deg,#E3F0E9 0%,#F4F8F6 55%,#FBEFF0 100%); border:1px solid #D6E8DF; border-radius:28px; padding:34px 24px 30px}
+.res-hero::before,.res-hero::after{content:""; position:absolute; border-radius:50%; pointer-events:none}
+.res-hero::before{width:220px; height:220px; background:rgba(2,85,55,.06); inset-inline-start:-70px; top:-90px}
+.res-hero::after{width:160px; height:160px; background:rgba(215,124,132,.12); inset-inline-end:-50px; bottom:-70px}
+.res-hero > *{position:relative; z-index:1}
+.res-hero-owl{width:76px !important; height:76px !important; background:#fff !important; box-shadow:0 10px 24px -12px rgba(2,61,39,.5), inset 0 0 0 1px #D6E8DF !important; margin-bottom:12px}
+.res-hero-owl .owl-mark{width:44px !important; height:60px !important}
+.res-eyebrow{font-family:var(--font-ui); font-weight:700; font-size:.85rem; letter-spacing:.06em; color:#A8505A; margin:0 0 .3em}
+.res-hero.is-landing .res-eyebrow{display:none}
+.res-hero .res-title{margin-bottom:.15em}
+.res-line{display:block; width:64px; height:4px; border-radius:4px; background:#D77C84; margin:6px auto 14px}
+.res-hero .res-desc{color:#2f3a35; font-size:1.12rem}
+.res-count{display:inline-block; margin:14px 0 0; font-family:var(--font-ui); font-weight:700; font-size:.88rem; color:var(--brand); background:#fff; border:1px solid #D6E8DF; border-radius:999px; padding:.35em 1em}
+.res-count[hidden]{display:none}
+</style>
+<style>/* compact header: owl beside the title, half the height */
+.res-hero{display:grid !important; grid-template-columns:auto 1fr; grid-template-areas:"owl title" "owl line" "owl desc"; column-gap:22px; align-items:center; text-align:start !important; padding:20px 28px !important}
+.res-hero .res-hero-owl{grid-area:owl; width:84px !important; height:84px !important; margin:0 !important}
+.res-hero .res-title{grid-area:title; font-size:clamp(1.8rem,3vw,2.4rem) !important; margin:0 !important; text-align:start}
+.res-hero .res-line{grid-area:line; margin:8px 0 8px !important; width:48px}
+.res-hero .res-desc{grid-area:desc; margin:0 !important; max-width:none !important; font-size:1.02rem !important; text-align:start}
+.res-page{padding-top:clamp(20px,3vw,32px) !important}
+.blog-hero{padding-top:clamp(20px,3vw,32px) !important}
+</style>
+<style>/* search + chips inside an area */
+.res-tools{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:4px 0 18px; padding:14px 16px; background:#fff; border:1px solid var(--border); border-radius:var(--radius-md)}
+.res-search{position:relative; flex:1 1 260px; max-width:380px}
+.res-search input{width:100%; font:inherit; font-size:.95rem; padding:.6em 2.4em .6em 1em; border:1px solid var(--border); border-radius:999px; background:#F7FAF8}
+.res-search input:focus{outline:2px solid #A6E3C4; border-color:var(--brand); background:#fff}
+.res-search svg{position:absolute; inset-inline-start:.85em; top:50%; transform:translateY(-50%); color:var(--fg-muted); pointer-events:none}
+.res-chips{display:flex; flex-wrap:wrap; gap:6px}
+.res-chip{font-family:var(--font-ui); font-size:.86rem; font-weight:600; color:var(--brand); background:#EEF5F1; border:1px solid transparent; border-radius:999px; padding:.4em .95em; cursor:pointer}
+.res-chip:hover{border-color:#B3D1C4}
+.res-chip[aria-pressed="true"]{background:var(--brand); color:#fff}
+.res-none{color:var(--fg-muted); text-align:center; padding:18px}
+.res-none[hidden], .res-page [hidden]{display:none !important}
+</style>
+<style>/* videos page in the content-world system */
+.vp-hero{padding-top:clamp(20px,3vw,32px) !important; padding-bottom:10px !important}
+.vp-hero .wrap{text-align:start !important}
+.vp-hero .res-title{font-size:clamp(1.8rem,3vw,2.4rem) !important; font-weight:800; color:var(--brand); line-height:1.15}
+.vp-hero .platforms{justify-content:center !important; margin-top:18px}
+.vp-sec{padding-block:clamp(28px,4vw,44px) !important}
+#playlist{display:none}   /* hidden: playlist link is cut, and it repeats the library */
+#podcast{display:none}    /* hidden: repeats the library below */
+#this-week .center, #library .center{text-align:start}
+#this-week .eyebrow, #library .eyebrow{display:none}
+#this-week h2, #library h2{font-size:1.5rem; color:var(--brand)}
+#library .lead{margin-inline:0 !important}
+#library .lib-controls{background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px}
+</style>
+<style>/* library controls: same chips + search as the other content pages */
+#library .lib-controls{display:flex !important; flex-direction:row !important; flex-wrap:wrap; align-items:center; gap:10px 18px !important}
+#library .lib-controls .search{order:-1; flex:1 1 260px; max-width:380px; margin:0 !important}
+#library .lib-controls .search input{border-radius:999px; background:#F7FAF8; padding:.6em 2.4em .6em 1em; font-size:.95rem}
+#library .type-tabs, #library .aud-row{display:flex; flex-wrap:wrap; gap:6px; margin:0 !important; border:0 !important; padding:0 !important}
+#library .type-tabs .folder-tab, #library .aud-chip{font-family:var(--font-ui); font-size:.86rem !important; font-weight:600; color:var(--brand) !important; background:#EEF5F1 !important; border:1px solid transparent !important; border-radius:999px !important; padding:.4em .95em !important; min-height:0 !important; height:auto !important; box-shadow:none !important; margin:0 !important}
+#library .type-tabs .folder-tab[aria-selected="true"], #library .aud-chip[aria-pressed="true"]{background:var(--brand) !important; color:#fff !important}
+#library .aud-row .label{font-size:.86rem; color:var(--fg-muted)}
+</style>
+<style>
+#library .lib-controls .search{position:relative !important; display:block !important; height:auto !important}
+#library .lib-controls .search svg{position:absolute !important; inset-inline-start:.85em; top:50%; transform:translateY(-50%); width:18px; height:18px}
+.vp-hero .res-title{max-width:none !important}
+</style>
+<style>/* platform links inside the header, small; less empty space */
+.res-hero .platforms{grid-column:2; justify-content:flex-start !important; margin:12px 0 0 !important; gap:6px !important}
+.res-hero .platforms a{font-size:.8rem !important; padding:.35em .8em !important; min-height:0 !important; background:rgba(255,255,255,.75)}
+.res-hero .platforms svg{width:14px; height:14px}
+.vp-hero{padding-bottom:0 !important}
+#this-week{padding-top:22px !important}
+#this-week .featured{margin-top:16px !important}
+</style>
+<style>/* less space between this week's episode and the library */
+#this-week{padding-bottom:10px !important}
+#library{padding-top:24px !important}
+#library .lib-controls{margin-top:14px !important}
+</style>
+<style>.res-hero .platforms .lib-pill{background:var(--brand) !important; color:#fff !important; border-color:var(--brand) !important}
+.res-hero .platforms .lib-pill:hover{background:#036b45 !important}</style>
+<style>/* softer content-world bar: light mint instead of solid dark green */
+html[data-page] body nav.main-nav{background:linear-gradient(180deg,#F3F9F6,#E6F1EB) !important; border:1px solid #CFE3D8 !important; box-shadow:0 6px 18px -12px rgba(2,85,55,.35) !important}
+html[data-page] body nav.main-nav a{color:#1F4D3B !important; background:transparent}
+html[data-page] body nav.main-nav a:hover{background:rgba(2,85,55,.08) !important; color:#025537 !important}
+html[data-page] body nav.main-nav a.is-active{background:#025537 !important; color:#fff !important; border-color:#025537 !important; box-shadow:0 4px 10px -4px rgba(2,85,55,.5)}
+html[data-page] body nav.main-nav a.nav-back{color:#025537 !important; border:1.5px solid #9FCDB6 !important; background:#fff !important}
+html[data-page] body nav.main-nav a.nav-back:hover{background:#F3F9F6 !important}
+</style>
+<style>/* last link in the bar looks like the others */
+html[data-page] body nav.main-nav a:last-child:not(.is-active){font-weight:600 !important; background:transparent !important; color:#1F4D3B !important; border-color:transparent !important; margin-inline-start:0 !important}
+html[data-page] body nav.main-nav a:last-child:not(.is-active):hover{background:rgba(2,85,55,.08) !important; color:#025537 !important}</style>
+<style>/* smooth "scroll" transition between pages (Chrome/Edge/Safari; others just load normally) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:bl-out .38s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:bl-in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bl-out{to{opacity:0; transform:translateY(-60px)}}
+@keyframes bl-in{from{opacity:0; transform:translateY(90px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+<style>/* footer navigation in two columns */
+footer ul.ft-nav{display:grid !important; grid-template-columns:auto auto; grid-auto-flow:column; grid-template-rows:repeat(5,auto); column-gap:40px; justify-content:start}
+footer ul.ft-nav li{break-inside:avoid}
+@media (max-width:560px){footer ul.ft-nav{columns:1}}
+</style>
+<style>/* phone fixes */
+@media (max-width:600px){
+ .res-hero{display:block !important; text-align:center !important}
+ .res-hero .res-hero-owl{display:flex !important; width:58px !important; height:58px !important; margin:0 auto 10px !important}
+ .res-hero .res-hero-owl .owl-mark{width:32px !important; height:44px !important}
+ .res-hero > *{margin-inline:auto !important}
+}
+</style>
+<style>/* phone: short footer - menu list hidden (the top menu has it), legal links in one small line */
+@media (max-width:600px){
+ .footer-grid > div:has(> ul.ft-nav){display:none !important}
+ .footer-grid > div:has(> h4):not(:has(ul.ft-nav)) h4{display:none !important}
+ html body footer .footer-grid > div:has(> h4):not(:has(ul.ft-nav)) ul{display:flex !important; flex-wrap:wrap !important; justify-content:center !important; gap:4px 16px !important; margin:0 !important; padding:0 !important}
+ html body footer .footer-grid > div:has(> h4):not(:has(ul.ft-nav)) li{display:inline-block !important; margin:0 !important; font-size:.85rem !important}
+}
+</style>
+<style>/* phone: legal links side by side */
+@media (max-width:600px){ html body footer .footer-grid > div:not(:has(ul.ft-nav)) ul li{width:auto !important; flex:none !important} }
+/* phone: content-world menu - equal one-line buttons */
+@media (max-width:760px){ html[data-page] body nav.main-nav a{white-space:nowrap !important; font-size:.9rem !important; height:46px !important; min-height:0 !important; padding:0 8px !important; display:flex !important; align-items:center !important; justify-content:center !important; line-height:1.1 !important} }
+</style>
+<style>@media (max-width:600px){ html body footer .footer-grid ul:not(.ft-nav){flex-direction:row !important; flex-wrap:wrap !important; justify-content:center !important} html body footer .footer-grid ul:not(.ft-nav) > li{width:auto !important; max-width:none !important; flex:0 0 auto !important; display:inline-block !important} }</style>
+<style>/* phone: compact menu buttons */
+@media (max-width:760px){ html[data-page] body nav.main-nav a, html body nav.main-nav a{white-space:nowrap !important; font-size:.88rem !important; height:40px !important; min-height:0 !important; padding:0 8px !important; display:flex !important; align-items:center !important; justify-content:center !important; line-height:1.1 !important} html body nav.main-nav ul, html body nav.main-nav{gap:8px !important} }
+</style>
+<style>/* ===== Responsive pass (phones): one type scale, finger-size targets ===== */
+@media (max-width:600px){
+ /* type scale: 28 / 24 / 18 / 16 */
+ html body main h1, html body h1{font-size:clamp(1.55rem, 7.2vw, 1.8rem) !important; line-height:1.2 !important}
+ html body main h2{font-size:clamp(1.3rem, 6.2vw, 1.5rem) !important; line-height:1.25 !important}
+ html body main h3{font-size:clamp(1.02rem, 4.6vw, 1.12rem) !important; line-height:1.35 !important}
+ html body main p{font-size:min(1rem, 16px) !important; line-height:1.65 !important}
+ html body main p.eyebrow{font-size:.85rem !important}
+ /* recommendations: smaller, calmer */
+ html body figure.testi{padding:38px 18px 18px !important}
+ html body figure.testi blockquote p, html body figure.testi p{font-size:.88rem !important; line-height:1.7 !important}
+ html body figure.testi figcaption{font-size:.82rem !important}
+ html body .testi-more{font-size:.88rem !important}
+ /* touch targets >= 40px with 8px gaps */
+ html body nav.main-nav a{height:44px !important}
+ html body .svc-filter button, html body .tf-chip, html body .topic-chip{min-height:40px !important; padding-block:0 !important}
+ html body .svc-filter, html body .topic-row{gap:8px !important}
+ html body .svc-more{min-height:40px !important; padding-block:8px !important}
+ html body .social-pill{min-height:40px !important}
+ html body .platforms, html body .socials{gap:8px !important}
+ html body footer a{display:inline-block !important; padding-block:9px !important}
+}
+@media (max-width:360px){
+ html body main h1, html body h1{font-size:1.45rem !important}
+ html body main h2{font-size:1.25rem !important}
+}
+</style>
+<style>/* responsive pass 2 */
+@media (max-width:600px){
+ html body .res-hero h1, html body .page-hero h1, html body .blog-hero h1, html body section h1{font-size:clamp(1.45rem, 7vw, 1.75rem) !important; line-height:1.2 !important}
+ html body a.social-pill, html body .platforms a, html body .socials a{min-height:40px !important; display:inline-flex !important; align-items:center !important}
+}
+/* tablets & touch screens: finger-size menu links */
+@media (hover:none) and (pointer:coarse) and (min-width:601px){
+ html body nav.main-nav a{padding-block:10px !important}
+}
+@media (max-width:600px){
+ html body .cta-band form.newsletter{flex-direction:column !important; width:100% !important; min-width:0 !important}
+ html body .cta-band form.newsletter > *{width:100% !important; min-width:0 !important; box-sizing:border-box !important}
+}
+</style>
+<style>/* screen-reader-only labels never take width */
+.visually-hidden{position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important}
+@media (max-width:600px){ html[data-page] body h1, html body main h1{font-size:clamp(24px, 7vw, 27px) !important} }
+</style>
+<style>/* newsletter popup */
+.nl-pop{position:fixed; inset-inline-start:24px; bottom:24px; z-index:60; width:min(360px, calc(100vw - 32px)); background:#fff; border:1px solid #D6E8DF; border-top:4px solid var(--accent); border-radius:20px; box-shadow:0 24px 50px -20px rgba(2,61,39,.45); padding:18px 18px 16px; display:flex; gap:12px; align-items:flex-start; transform:translateY(30px); opacity:0; transition:transform .35s ease, opacity .35s ease}
+.nl-pop.show{transform:none; opacity:1}
+.nl-pop[hidden]{display:none}
+.nl-avichai{width:74px; height:96px; object-fit:cover; object-position:top; flex-shrink:0; margin-top:-46px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.nl-body h2{font-size:1.15rem; color:var(--brand); margin:0 0 4px; line-height:1.3}
+.nl-body p{font-size:.88rem; color:var(--fg-muted); margin:0 0 10px}
+.nl-pop .newsletter{display:flex; gap:6px; margin:0; max-width:none}
+.nl-pop .newsletter input{flex:1; min-width:0; font:inherit; font-size:.88rem; padding:.55em .9em; border:1px solid var(--border); border-radius:999px; background:#F7FAF8}
+.nl-pop .newsletter .btn{padding:.55em 1em; font-size:.85rem; min-height:0}
+.nl-pop .form-msg{font-size:.8rem; margin:6px 0 0}
+.nl-close{position:absolute; top:6px; inset-inline-end:10px; background:none; border:0; font-size:1.4rem; line-height:1; color:var(--fg-muted); cursor:pointer; padding:4px}
+.nl-close:hover{color:var(--brand)}
+</style>
+<style>/* Avichai on the left of the popup, close button on the right */
+.nl-pop .nl-avichai{order:2}
+.nl-pop .nl-body{order:1; flex:1; min-width:0}
+.nl-pop .nl-close{inset-inline-end:auto !important; inset-inline-start:10px}
+.nl-pop .nl-body h2{padding-inline-start:22px}
+</style>
+<style>/* popup floats in the middle of the screen, page dimmed behind it */
+.nl-pop{inset:auto !important; left:50% !important; top:50% !important; width:min(440px, calc(100vw - 32px)) !important; transform:translate(-50%,-44%) scale(.96) !important; padding:24px 22px 20px !important; z-index:200 !important}
+.nl-pop.show{transform:translate(-50%,-50%) scale(1) !important; box-shadow:0 0 0 100vmax rgba(10,40,28,.38), 0 30px 60px -20px rgba(0,0,0,.4) !important}
+.nl-pop .nl-avichai{width:96px !important; height:124px !important; margin-top:-70px !important}
+.nl-pop .nl-body h2{font-size:1.25rem !important}
+</style>
+
+<style>@media (max-width:600px){ .nl-pop .newsletter{flex-direction:column !important} .nl-pop .newsletter .btn{width:100% !important} .nl-pop .nl-avichai{width:74px !important; height:96px !important; margin-top:-52px !important} }</style>
+<style>/* content-world strip flipped: rounded corners on top, flat bottom */
+@media (min-width:761px){ html[data-page] body nav.main-nav{border-radius:18px 18px 0 0 !important} }
+</style>
+<style>/* phone: popup stacked - Avichai small on top, text full width */
+@media (max-width:600px){
+ html body .nl-pop{flex-direction:column !important; align-items:stretch !important; gap:6px !important; padding:18px 18px 18px !important; width:calc(100vw - 32px) !important}
+ html body .nl-pop .nl-avichai{order:0 !important; align-self:center !important; width:72px !important; height:84px !important; margin-top:-56px !important}
+ html body .nl-pop .nl-body{order:1 !important; text-align:center}
+ html body .nl-pop .nl-body h2{padding-inline-start:0 !important; font-size:1.2rem !important; margin-bottom:6px !important}
+ html body .nl-pop .nl-body p{font-size:.92rem !important; line-height:1.6 !important}
+ html body .nl-pop .newsletter input, html body .nl-pop .newsletter .btn{min-height:44px !important}
+}
+</style>
+<style>/* all green sections -> watercolor */
+html body section.room-soft:not(.res-page), html body section.room-sage, html body footer{background-color:#EEF4F1 !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500' preserveAspectRatio='none'%3E%3Cfilter id='w' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.011' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.76  0 0 0 0 0.70  1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") !important; background-size:100% 100% !important; background-repeat:no-repeat !important}
+</style>
+<style>/* footer divider line white */
+html body footer .footer-bottom{border-top-color:#fff !important}
+</style>
+<style>/* credits strip: full-width white band at the very bottom */
+html body footer{padding-bottom:0 !important}
+html body footer .footer-bottom{position:relative; background:#fff !important; border-top:0 !important; box-shadow:0 0 0 100vmax #fff; clip-path:inset(0 -100vmax); padding-top:16px !important; padding-bottom:16px !important; margin-bottom:0 !important}
+</style>
+<style>/* same logo everywhere + header stays still during page transition */
+html body header.site .brand-mark{padding-top:0 !important; padding-bottom:0 !important}
+html body header.site .brand-mark{align-self:flex-start !important; align-items:flex-start !important}
+html body header.site .brand-mark img{width:110px !important; height:64px !important; object-fit:fill !important; margin:0 !important; flex-shrink:0 !important; align-self:flex-start !important}
+html body header.site{view-transition-name:bl-header}
+html body header.site .brand-mark .bm-text{align-self:center !important}
+::view-transition-group(bl-header), ::view-transition-old(bl-header), ::view-transition-new(bl-header){animation:none !important}
+</style>
+<style>/* dark mode option removed */ html body #themeToggle{display:none !important}</style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap header-row">
-    <a href="index.html" class="brand-mark">
+    <a href="index.html" class="brand-mark book-mark res-mark" aria-label="חזרה לדף הבית של בית לא״ה" title="לדף הבית">
       <img src="data:image/webp;base64,UklGRvgaAABXRUJQVlA4IOwaAACwYACdASrpAJAAPj0ci0OiIaETOhbEIAPEsYBqnGQGG+285C2f6rfy6s/Tv05ecfPL/fv+N7Ef0V7AH6senb/Zftj7m/2O9Qf7R/r37w3+T/aL3Jf4X1AP8h/kvS19gv9y/YH8sf9wvgq/r3/C/df4Gv26//H/n9wD0AOon6jf0L8bPBP+u/kX6C+IfyN7Kf2z2lP7PxtdF/5v0K/in2D++/2v9rf6V+6n3w/c/8H4M/BD92/Lf+pfsB9gX4j/Kf7d/Wv2r/vX7s+5PsxdW/xf/H/u/sEesvzb/E/1v/B/7v+8elr/T+h31Y/wv5e/QB/Kf6L/g/zF/un//+sP9D4Qn3v/XewF/LP6n/nf8X/bv+//lfpe/gP9h/fvyi9qH5j/bv9t/h/9H/7P7x9gv8j/oP+c/uf+g/7n99////0+7n15fuT7GX62f9tF1Ejg63aqdWauhZpxnozvdqG6/VlRdVETCvUL+94HwDvg33/ca+OaBYsJPFOfq3vOeG4N22F/ASxn43HH67hxaqQagox382bzOXUJAeBCGh7/Aokba3+hBI/CdGk0hG2+8qATi6GlDU3IBB2kNRfcPZV7StOnoE0O+OVO/+E/2mkH9SrxX6tfS9zP3tm1KlJ9xX0iqV3+fVkIgwhBi4hTlRUk8krHx2x27AA1wmf9wfVqv+VbFoIrWmtcICtmQD883A1J34CnwkJ/zt5lVuTfzbkavkVSYD3bs1i3JpY2gHeB9BcvxEWy2pvYsw8EpyJSHUosZdH3KPcFN1IWXeW1Hr/8nS3UrFvJKgvhAFiSsdgxwptCN7WEoazcE8NXx3GjbC0MiBl8Pj+EJhRdS6or7DLGGqjiPtTS8TMGLPvI4krQDJFIuaU2enaMQaH3+z358z3PZV5gP+BUWj3iO6h9IPwwqdCPT0jtkjTWJyPp8MfDpLiMJghwjAsR6rsNz9zIHhmKUv/6ghRgRPHtKynY2YpKd6b9q5PcFL695J58R8Jpe7wkOVJn1QO/Oxqrpf1JiCUpyiDLp6sqHpEO8jV7CMjlwAD+/okYFS8WAEP5Zz8SkxuD1kJZCLJ/nFx42OoVCvUDjHypMI17fVkj+Q2ulUabLYIS4ui38JJ0p7IakdOX34mWYFj7qVFp3vosxYA7YQ/lEbst5md9JbMxDvlStomu+pn4antKkJU7EGLM3KYKtw3rAIqoGjFZwbPpXD8FAO1DVH/vAx6fgrJ6tEhwf6lT0eqHAfi4rgT7y/c2tSo5ZKgGvUfrTBdqCGdd5O+l+e0cjHjQ2WDeicu/IkiyOqJufH0K/348r7qI4Rp0jixxIipUPWqyHTSoyQ3cvPtimc+H+UUpltaAAEDbKU9y2a7H1ZYhGamEnl+k0xuk/4MyIRFdUablfGO4FX7XJubD4aqHhS/UTwjhtu7/jgyMHQalcvSpPZiOaEYdp1+vD0Nkt0j57rHX4pZsAx1f77RDdKqKDWQ+g2tBBG88lImTjUigdxLmtwd6wpzXc7Nk5gczAEEfJu4JSMwg8uhiFVduHbQZyZknziTQvcYzH6A/9Xjd/5p2mwo4NNiP08KRQNe5mqXSClAhfHnm8TogCkYRZBBkZoGET08P2PXTG2B/b7dGuCF3dX6WXdtyJUSd2Eq1Qc5o4UZcdJvDODZ0pogC10o43qT6yx5+T4PAqlXh4Sh0VCGc4PBYF4bAFcCMosP49wumnVV79jhMoPC69kbFGxm/5Y09NU2kBXOB8vhpNFALh81S1mL2FlaxzzcaPGfck8RcdUScvj7f3y5d7xCohfGwcmsJnfUJpjZEdysJdy7j+kOdgthbKiF9F87PviIxwZKhgF1HOWrpbpGLV5LPkTqNbQHGT+GqvoFL/3ozu6sJczZdY/v1DoUYjiUShlSEO5864uAWJC5OhZa5IyRBHlrNEvpe1GUEePnLBTblaH7n0Ej8k1Jx9fSD93svRARnu2yJO3T9kKEbnUIUsyUIAQ0kkfMAncuhDj1SNMW5h1ADMchaWTCpxFf7kxvrFwo+65jZjFL209U4ijG+ddkxj6RON6PxsgrdO2VjdRvzMQRX5nuevSym6wZk/JZpJ2RxHKrwkSPGvRn2MXIor3Jixo1HzkVL5nUVnvCv5ZQjSfXsRSMgweYv3Yb6wDE6ZsNe2+Uz8I/tH/70fGrf7Cu42/89vR6CjeDpsZlwPNAeDko+dTOO51xqQs2M7V/U0zGxaCrKgGiN/T/JTE2DBHr94e/pru3/ydgiUiGhKRZawXNCIqpEKyLNiXR93Nnt1mSJCd9KHe9r016tNIICK24bA4hJE4swWKQwDImnAqDOpszzaMx0kzeO6JNx7GemSgMhz60mE3QPalvjic7LpAcVcg5bwFbfzrIggfj0YFXPLkeEPibagz0aZWVpxkp+Bra/1T5tODTxUkVams3pDuVcaFC7I1owYslgUKpR2URVDOyskAQc9f9U+fCv0NvURE3PtRl2f5a01Y3C3tLShm/QRrnk41WRU0/KITh1ZYLct87aJj8HtCPd3ZJNBDxf9oT999nkb0dE2RRovTp3zP0ij0J3yQlT2fgjr+f+aPwtM563Tk5bRiv8GtVTu2zvb/D/aeLWZGivk4s2p+OlvN5YlrcMX6fNf6u9PI4iM4dC6GwQbH3Srjba1Un6FqVx868eVT+RfmgiOXtP2z6rpCvS0wU7ZzLskMbIYYXjdVBqJ3ApbS0KxT8097a5C+A91KeDe6vshrR7PWM64Vx5WstIm36DOrrfNm4P7odzDDACrCG6VRJuwZo9M5eVgeyDPd0/xdpvdDVnVXxhU/0tTODAAGTGRYoHu+qojJD0dN9AsXuGKQ6R9EMNKUJZQtfIOpIUWangsaY+FPMk4lVnuFs2RK8mvxvidPDuwcN1Eip1mCbKwAo5Zn+2kyFjY4nz9WtxJaO04DiD4YJAMMbUInHfWHQyLRcC3pNleh5SjaE9I1KrNV8dWHoOAB3rjVf5IRrU/ghiUO4J1T+njyykznV3gbg1y1xdbRb3V8d3DrxvE1BlGcQvbyVhuD8/dqsyX4/1d7/zgYxLndkj8uusFLfY4x0GQUcwa3fiZH5vCXeH3SZpxnkqwzfcnSYFCiB+eg66T+d5xxy8WSN+NiOrw0Nyv4no93MSS0LLDQ9CX9PpWf3rRo1O4Sr8Pxe0bRywJ8EYAdKfQtMVRzdm5M0OSErgUSFiMvpWYoHtnC2UrJU20vZfsMoofFbExmU/gLGTWpSLqDykBCrXuqmOBuerZqkQLULjDzur5Ohm7/+Hca0icGmnP95ljNnRPm1Fn9R4vdgBF/jwA9yf7kn4KSiSL5xso1I7d05HxuqFcCDNGmZDUNZUClhCCK+qyqwe6gkQaO2aN2ENlC+4ySXVkDgYzc/0JM6sGJdBZYn35I+4GSS7SK1GUpup0l/YT+hUVT/KwDv/KqCwRnIGUYf5KT/KJspg4FYhWBBo7ByrxJXUbTimpuRYV8aeazY5CiEDyUxfbEcIkMOavRkzGPvcEQv+98c9D8mwsI3ixxEpa2AEFmIx8SvKTW6pTMACk4Vg5/zXEHGLILzhIp9rnrrxdHPrbWQM8JBmHwAxQ1fdQiPJRSIbsMLzzMN6TlpN+rh4h6DN8Kq3agwKYgtUE+qVyb2u2HZ7gC+8f+LsdRt/QhMXn7+p3JNnPxluSYlXR8yoj3RTKT8d/B2WWd6LHKHQzceRnYDi/62MZPMJ9FgVKjnPn1p/o82TWqw8d88Rz7RvGsAd4YIBtc8AYoKozqxEK938cl6z6547p8fnh3SuI/t2nHHHbIm8t9YHhnZVnU2P0lRSdCCp8VQwfZ5tmZ9tUJ0dXqIvsmeMogR2jvwaqq4JeLkihoGu/fOO6lgf1IQif2UsOMSUxeUQRB/r8cziGt9G43YlKri+eP2xQyv8UHn3Xq/+ZTuD4fcDw+D2OdJLZ+9XnQZLiltop6KERQWFmY2vqt8jg7bB3UqmR3Zrib32IQmu3/Uc4Q/rwMFAv3Tk454GD/0y4vMABR7pidJ/PW5MKZZ4OlfcUWnAEtBk/9IrxrP8B7x7wqswXgsRr4uATyiqIX5BUFwAlsq2r1jD/BxAZq4HDPidY8ehVobzWgoerLUGXSmcRyIBngfEee4mK/2bVY5+zBooxkAm/qxNuyt3lIpXlyhgPceRlIcapJZA2uH8B68xohV6I9EJFF3Q7wMdKOfgCNeW/8IQ0SKlrkloLjX0zQj5nF5aH34158xJSLUMr9VmEjcJDtZRqHcE1hvMwo8hfaDKY4ZBC+gO3teA2ba5Lu+Clw6bTogbugXizf+hys8OguJw5YItZOGbcozErKG+rJZ2MqaQqNAG3OVP8cs4EH8pGFCzZfeV6Ml46Y2l4sWsH5tumdSkvLexYh00U5ml5qt7lhzSsybvy3783+Ceparek3bb88920a/g6ydnN94+fD4H3Mp4M6UnV34fCIFP35LodyQ4zsETPG3tzxHCEAVA8E/gLs/KNBcz4tknE6eb+ZzAnTdPXTq1oCXEHovNeOM13PgBDHu+k3Un5NnNPaPGlJ1RByGN2vXpQSxd7lkVhU6JQeKdoxlOuqnV1ovyWjBecTxXBa3MpTjXM7rij1rs//2c8sf9QarzxmP/0Cj1r/T7uD7P8lsdTQSb2y/4Xa7AYEVsQrKpCcKJr9JRjjVK+VRoc+OwrYB+/RLRMMZ3Tgi2AtnAhWCmo7Pob8RvYZlr3QEfqeQsHrgE8sbO5CNIDfyoaxPJ9jkbKw9IssXG4RYwUfMVosPQ3vmN7N16Ewzy8JiZ0vYbFqHJLZQh9EsPd2Tu2/eo76aBMAX+iX7dNcUGaW12nWTCmPu/C66yengWSKONh/5BLKdMi0gf9tzrzq2qWTo8ZoQORKntraILGIzZlW0mNIpEH+kv7BQtft4pQ90BeUH8WNOchGCAPZcOZmafJXeigy7n9WcGAKjftmFs4w5KPedJBjNvsYPYYozP89hHOqlCMfiRo5nIMFqwMkF9InfYVh80eNpyASOV5TWocCgxY16y7caLSPxncGTqugRyQBuFME08u9qDv5qTbxjc8JRlnTH2uU0m5DPpgOB0tq3a/5tPu8qn1IxW8hgc2GyRrCmI+ymY3QWZYYIj1086wTOqf5BqVbwH189yvLmIAhOo9BFbwC+MB58pcBFnnd3Kpymh0Pw6qxO6SqH/Vg+nEtdL1hcOA5xa/kMPGxNKt8FUUkCOjnuyq4jzZRAod/KDYH75nyHKrhq6eaO4unr4F7MkT27mWswp4bH2wcHdlbkbEm6vrPtFTvxQbiib1hnyvuE4s5ePzC8mXkoN3FJidH7co+oRwLGqolZ6gBE68rzzTgX2lc89r5qvWJumHwrxpy/EhKOJ1cOwfOSwUcosrtDZ9iRC1BsYkhp2CCBQyjtmi9Ways3bSeyPsjilIgAcndRihif8525qpKVXtToLTBS14/phEQqvKJKEMOdejDcMmcgf28PwzGsjpS3PnYAMcHEG1CLwGswSQuAtucKe1GAgQFqpysNa+Bw+xC4Hhru+E8mx5BZ/mKXAfx02FmVmvTHPLJ/ZH74qgxlQB1Vezgo9VJ06R7kdjDBXzulKEaQ1K9dYJ0CiUCElOO4blx7EqvumbBjA9NPgFNd0xu+Q1yvFmfdW99Ce9TgxP3knMgyIoDuBhvAAgcGDsxtjbzw6QEvAs589fb+kQh3sbG8UM4uebHxumvAeO3nhsYRH4+Xc9mofJPQJH1S22Siq/J/NANV23U5eZb6bq1vWzoYLx8jvZcQSpy2welrtsA/07Q4lewhpTLQMZDqKRkP5v2qfn6Fg61WsFy/bf4vLboLX0knxZb6MBQPxOa/O6iMazkWQVZwtnO0JhkWxK8shuNHzCoXtrYe98tU2Zc52L77NbVeczCenaK/v8fq62AqdNbWOH1Jc26mN1j7RcC/gtJaaK/X/IVY03X74rCP1+EGheo5w4mQkO7H23zBKIdZQ/j/EQ6WxAnucgMZXEVDtUVZ9NEZruttRfA2xpgoD0g0m68gm2mcl6195wHz9j2FDNZa5C2xDZbeT2gZALT0j+Tr/h14pBaOmopeOjGdz9LT+j4EmaCtfAEVKiSYS1eZFIND9LSckDQDOYZdsfkUiDoiLrKZGGgWPXIMieZpNdST8LoS8LFihPzySmyXkrIbN1AK3UqeHvSIgLikpzdik8TdpuMasIScJ2nll8gdB0rif/+CzLhLdFRsDkX0EZjffWGfRmDE4z/3HimLYw1nP0AXHoMiAFlNSJNZ0HYJY6ZKVdfffe2KT+qqd9NdvZvQX1lRHdHpQDHMVggDvQkXlHffqjPId2yjPKljor4630ON3qavwqj++r3st5vESLhVdi+JIroPsmIDEb9Hy4RaUFKqlxUJB3OW7sJFoUKmzQVuIne3IhpwpqzNCxqUAZRm+APG0fzMXsh2F8MifqJENb7AH/s//s7N1NE9JRCtP75D5kBbVJy7q7yhCsdG2XiJTsNSY4kwP6BGNkFUmKwf+vheSW/KyDTAjvtVlea3FpgTGPFDGJN2GkOZfqG1JKQgSLdoBU9B8HYy7h3hn8dSqGdF5IZSwyUN0JZF5pq9NlWlkPF21McoIYWBr7FtnVoGi746uR1jRO3RMdqFfCrXBdH6V9M+2fDTYt8TJXzdwvU/K73r2zE5pjwgzn6hlj6PE6A73SMz02OcM9fovJ272oxgBFVMniP1tYAKjXg/dAJokhC4ouroBuh+psh2amPX6qp2xV8sufT26xZB+PYjgvLVCb7fsvSOIV0BT2BS3Zh+InIMf1+h1BA4SIHMReM6mK/7+tLOqUZuVmunx2RdQULur+esBHOoocG2Op1ve04HMZKyvmsNa6Q6IFw3KHP72/bWa+3pvFcE/5Iv3pyp/kCV3ZVhOPahh/O9eOH8gy2dRCZFgwQE8+bG1Gbs4hg5nbII+RWUvOCI4usTxDThaDxkdlidgKD4TFDXAWU+l0L/YPE4q2p5CrlOZbbr7Q6GtOMtZUJncHF+twpUUKgjr/7T5bWj4i7TewblmxWY1c4KojBqqIWlGjHsn9pEoj+XgYILBs5mjGBbXJ0WWZa3+wtEVu0ob0msJsvn3ORQo1ATr1ll/VHzTHY0nT4UhM858GReoo3YeMdo3hgbAsnEGDAMFCSqvvepBHCto45P55VnitKV8PbVr1HFB2sKIhxddgk/i5063CqR/yUudWocyc0YQ4CebpAhgZgc0fwx7oRSa5OWr18m69AtaSaKk+KtwIaxl4A2ad0Qrg+7+LhpYkffnb4YNVayoHHQAaYWhthEeJGbOOe7Tj1lpOfh66hhU5aI30NksnCXAEgfrrpHeccAikqiC1VX9Sv5E57HnGLbvuy6Nk/yDuLC6cZrMeb58ILRgL0uXqh6SIhUeJ9HYsNxEkuQLSkMs4Zk+p6f1EfXhi+49kZ7vu0f1N+MXEIZoIJwyZMcPeCD4xm/zH/jKszD6cxKcTCLMTMyXLRNvTRRE3pGRIynODz9jPRfzxl/y0WOYgTpbCbjYq0DfyUj9/6m+RBAo8qMwR/vtJNrl/JV2WYEZfEoss+NeUiTOj9ahnzd/4HfMuGCsg8kcyltE1X7hofxIOKzKuiabyhWcpEtFggvb9S/R+0vrSJe0tqhnAaZ71g+NYotWbyNWJvLMF+1JMsMcXFc40x5gXqcEZQz6Q6ukaBsALjhnCQrBy0EAAYx96d6ArKFrQ5raFb78u7e3szpL5ZldmHQEQyUahDVkXj88GNOV83wCIEnns+CBdT4g6/zqJFs04vmBn6VW3rrNjK8siHYD7UhT0A601CvlYBnf4K8O/8MPjzJOojz1qZF5mtzlRavDI18QlrcNeHlWGUkPNKNZv8joOs3CV90xXNUj/5x+Bz+cABtoz2lNoQXdaD20NfpytqFw+9+fMV24ECDzvbKcOnnMT+QtER3SmuMC3OcqT3AGmPL4BU2+auaWaWzI951KyfyBdv2ecgT+KwkXEZ/eOskro0gi9JzuuU2Ycz3HnOmEcXC5OIDQo16n3ZQMzw0K0G9S3UjR+8YdshzwQAgW234MVzAk4l4hNTGiokIwW8RZKlAtSGCL+ZThYa68d7DmzwVoSV90FT6N8iu3U9zkolsr41+rzNvveLPsPu3+x9u31T2Z0/FuiQ5KQaRNtep4lMmOuuCj8MCk9bM5TbKefoT3fTZv7CKUDKBDnbPs3xwBTctGA4UA7IhmC2HJv7H+EWRQ/YgTRi7cDRED10Ny0A/Kb0eW0Y8LSsRR+uthSg2UJplGRSXlGvBJUjQ9aYUk6ZW0T0WeTMtmPNpY/bNbfY53q8PaCW7cczxfUxH7ZPde95HPjdrs1M67sp1MAus6mCbdswBye/igFHidheo75uBMP43cG5ZBXaSf8vxitpaZv7rR6ukWseBGMFhdUvwS0JHE2x2rHLBOuddkqgL9Fx/Rw73H0nqpTN/8RDkXCmgjAP/VZAv2cL5lBL4YIYGlqXGd1U8Cidl6SbOCxgoZLED2Ib10EK0ajylg6zMSTEKwpUDIxE3Y/I2KQTwiNiBrp99feXikv/N0l7IqeZGZre8A6XsEMJgODEOKh1PENKYU4ECw/GpfWAik2A/QVGGvh4ZuVzuDdgo/Ih28Y1m9Io/EXTCqrXPALiQQR6faMWeZvdJAdpltHsdN+Slg4rvSWFlHlu2LN7zKG4LPC4p5XhguR6kSLkvtVRWwmyuqFwugLoH6yTwTTY3Ai54U96B+HgE5bDWUupGkOgD9IdnYZBN0PyesZWd32kBHhn8i+BAAcOxWGJz60UImxp/Z83P00P3JbFMh60b2tuMV+zWDlH6vpGvoXFOOEWBEREU3Y+rwMm7vezLm8/Xu053Omsm/qU3GYCDkP0UNFQYFzESTF5eD1KynI78CPqOZkA82ZRFb9BMwIL0Tlh6Lt6vzVWXJndQZ5SnWAZejMKJwmDjK6kwZ8wAeYf5pywDaKUY2WW+I+O4Rx/pGtODoY0G5c1qo1GcMkjsz1RYMOwy0SkeH1FD+WYmInc5m7hBtyLAaLVgCF/3SgWWhwNg6Qw7AQUuxO7U43QbD/G7OAuVTSfxwbeliGGxiEVgStYfeU37XBRP603XZhdSAMwSAbAWLcNG2e3B2ShkPblimHRteNH9xOs0GGXZOJmXnaEGrOjUQNWECgKJqKd4O26r51EpZnSAgAAAA" alt="בית לא״ה" width="233" height="144">
+      <span class="bm-text"><span class="bm-title">עולם התוכן והמשאבים</span></span>
     </a>
     <nav class="main-nav" id="mainNav" data-open="false" aria-label="תפריט ראשי">
-      <a href="index.html">בית</a>
-      <a href="index.html#about">אודות</a>
-      <a href="index.html#services">שירותים</a>
-      <a href="index.html#book">הספר</a>
-      <a href="index.html#testimonials">מילים טובות</a>
-      <a href="index.html#resources" aria-current="page">עולם התוכן והמשאבים</a>
-      <a href="index.html#social">רשתות חברתיות</a>
-      <a href="index.html#updates">עדכונים</a>
-      <a href="index.html#contact">צור קשר</a>
+      <a href="index.html" class="nav-back">&#8594; חזרה לאתר</a>
+      <a href="resources.html">כל התכנים</a>
+      <a href="resources.html#research">מחקרים</a>
+      <a href="blog.html">בלוג</a>
+      <a href="videos.html" class="is-active" aria-current="page">הסכתים וסרטונים</a>
+      <a href="resources.html#teachers">לסגלי החינוך וההוראה</a>
+      <a href="resources.html#management">להנהלה</a>
+      <a href="resources.html#students">לתלמידים</a>
+      <a href="resources.html#parents">להורים</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="החלפת מצב תצוגה בהיר/כהה" title="מצב בהיר/כהה">
@@ -540,17 +1009,21 @@ footer{padding-block:40px 24px}
 <main id="top">
 
   <!-- PAGE HERO -->
-  <section class="page-hero">
-    <div class="wrap" data-reveal>
-      <p class="eyebrow" data-t="v2-01">יצירה והשראה</p>
-      <h1 data-t="v2-02">הסכתים, וידאוקאסטים וסרטונים</h1>
-      <p class="lead" data-t="videos-03">בכל שבוע פרק חדש מתוך עולם החינוך בישראל. השיחות פתוחות לכל מי שאכפת לו מה קורה בכיתה, בבית ובמערכת, ולצידן ספרייה של סרטונים ועזרים לתלמידים, להורים ולאנשי חינוך.</p>
-      <div class="platforms" id="platforms"></div>
+  <section class="page-hero vp-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-t="v2-01" hidden>יצירה והשראה</p>
+      <div class="res-hero">
+        <span class="owl-badge res-hero-owl" aria-hidden="true"><span class="owl-mark"></span></span>
+        <h1 class="res-title" data-t="v2-02">הסכתים, וידאוקאסטים וסרטונים</h1>
+        <span class="res-line" aria-hidden="true"></span>
+        <p class="res-desc" data-t="videos-03">בכל שבוע פרק חדש מתוך עולם החינוך בישראל. השיחות פתוחות לכל מי שאכפת לו מה קורה בכיתה, בבית ובמערכת, ולצידן ספרייה של סרטונים ועזרים לתלמידים, להורים ולאנשי חינוך.</p>
+        <div class="platforms" id="platforms"></div>
+      </div>
     </div>
   </section>
 
   <!-- FEATURED: this week's episode -->
-  <section id="this-week" class="room-sage arch-top">
+  <section id="this-week" class="vp-sec">
     <div class="wrap">
       <div class="center" data-reveal>
         <p class="eyebrow" style="justify-content:center" data-t="videos-04">הפרק של השבוע</p>
@@ -609,7 +1082,7 @@ footer{padding-block:40px 24px}
   </section>
 
   <!-- ALL PODCAST EPISODES -->
-  <section id="podcast" class="room-soft arch-top">
+  <section id="podcast" class="vp-sec">
     <div class="wrap">
       <div class="center" data-reveal>
         <p class="eyebrow" style="justify-content:center" data-t="videos-09">הפודקאסט</p>
@@ -621,21 +1094,36 @@ footer{padding-block:40px 24px}
   </section>
 
   <!-- SUBSCRIBE -->
-  <section>
+  <section hidden style="display:none">
     <div class="wrap">
       <div class="cta-band" data-reveal>
-        <h2 data-t="videos-12">פרק חדש בכל שבוע</h2>
-        <p class="lead" style="margin-inline:auto" data-t="videos-13">רוצים לקבל את הפרק החדש ישר למייל? השאירו כתובת ונשלח עדכון כשהוא עולה.</p>
-        <form class="newsletter" id="newsletterForm" novalidate>
-          <label class="visually-hidden" for="nlEmail">כתובת מייל</label>
-          <input type="email" id="nlEmail" placeholder="כתובת המייל שלך" autocomplete="email" required>
+        <h2 data-t-old="videos-12">פרק חדש בכל שבוע</h2>
+        <p class="lead" style="margin-inline:auto" data-t-old="videos-13">רוצים לקבל את הפרק החדש ישר למייל? השאירו כתובת ונשלח עדכון כשהוא עולה.</p>
+        <form class="newsletter" id="newsletterFormOld" novalidate>
+          <label class="visually-hidden" for="nlEmailOld">כתובת מייל</label>
+          <input type="email" id="nlEmailOld" placeholder="כתובת המייל שלך" autocomplete="email" required>
           <button type="submit" class="btn btn-primary">לעדכונים</button>
         </form>
-        <p class="form-msg" id="nlMsg" aria-live="polite"></p>
+        <p class="form-msg" id="nlMsgOld" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
+  <!-- newsletter: popup with Avichai (replaces the green band) -->
+  <aside class="nl-pop" id="nlPop" aria-label="הרשמה לעדכונים" hidden>
+    <button type="button" class="nl-close" id="nlClose" aria-label="סגירה">&times;</button>
+    <img class="nl-avichai" src="avichai-portrait.webp" srcset="avichai-portrait-200.webp 200w, avichai-portrait-420.webp 420w, avichai-portrait.webp 700w" sizes="110px" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <div class="nl-body">
+      <h2 data-t="videos-12">פרק חדש בכל שבוע</h2>
+      <p data-t="videos-13">רוצים לקבל את הפרק החדש ישר למייל? השאירו כתובת ונשלח עדכון כשהוא עולה.</p>
+      <form class="newsletter" id="newsletterForm" novalidate>
+        <label class="visually-hidden" for="nlEmail">כתובת מייל</label>
+        <input type="email" id="nlEmail" placeholder="כתובת המייל שלך" autocomplete="email" required>
+        <button type="submit" class="btn btn-primary">לעדכונים</button>
+      </form>
+      <p class="form-msg" id="nlMsg" aria-live="polite"></p>
+    </div>
+  </aside>
 </main>
 
 <footer>
@@ -660,12 +1148,12 @@ footer{padding-block:40px 24px}
       </div>
       <div>
         <h4>ניווט</h4>
-        <ul>
+        <ul class="ft-nav">
           <li><a href="index.html#about">אודות</a></li>
-          <li><a href="index.html#services">שירותים</a></li>
-          <li><a href="index.html#book">הספר</a></li>
+          <li><a href="index.html#catalog">שירותי חינוך</a></li>
+          <li><a href="book.html">הספר</a></li>
           <li><a href="index.html#testimonials">מילים טובות</a></li>
-          <li><a href="index.html#resources">עולם התוכן והמשאבים</a></li>
+          <li><a href="resources.html">עולם התוכן והמשאבים</a></li>
           <li><a href="index.html#social">רשתות חברתיות</a></li>
           <li><a href="videos.html">סרטונים והסכתים</a></li>
           <li><a href="blog.html">בלוג</a></li>
@@ -676,8 +1164,8 @@ footer{padding-block:40px 24px}
       <div>
         <h4>משפטי</h4>
         <ul>
-          <li><a href="#">מדיניות פרטיות</a></li>
-          <li><a href="#">הצהרת נגישות</a></li>
+          <li><a href="privacy.html">מדיניות פרטיות</a></li>
+          <li><a href="accessibility.html">הצהרת נגישות</a></li>
           <li><a href="https://script.google.com/macros/s/AKfycbynrq9yw-S97AJakOZQRYsAsQhNpYMcGb4jYK24lkiQ9AVZx9uVrSseygm3cjcqlBxmyQ/exec" target="_blank" rel="noopener nofollow">כניסה לניהול</a></li>
         </ul>
       </div>
@@ -709,6 +1197,13 @@ var PLATFORMS = {
 };
 
 /* גיבוי: מוצג רק אם הגיליון לא נטען (למשל בלי אינטרנט) */
+/* פרקים שעדיין אין בגיליון. כשאביחי יוסיף אותם לגיליון - למחוק מכאן */
+var LOCAL_ROWS = [
+  {'מספר':'10', 'שם הסרטון':'ריבוי אינטליגנציות',
+   'תקציר':'', 'קישור ליוטיוב':'https://www.youtube.com/watch?v=76B3JgaS40Y', 'תמונה מייצגת':'', 'תאריך':'',
+   'סוג':'פודקאסט', 'קהל':'קהל רחב, אנשי חינוך, הורים', 'קישור נוסף':'', 'פרק השבוע':'כן', 'להציג':'כן'}
+];
+
 var FALLBACK_ROWS = [
   {'מספר':'1', 'שם הסרטון':'להיוולד בישראל',
    'תקציר':'הפרק הראשון בסדרה, המבוסס על הפרק הראשון בספר. ענבר מראיינת את אביחי על המשמעות של להיוולד למערכת חינוך, בשיחה שפתוחה לכל מי שהחינוך נוגע לו.',
@@ -887,6 +1382,13 @@ var FALLBACK_ROWS = [
     else { a.setAttribute('data-soon',''); a.setAttribute('aria-disabled','true'); a.appendChild(el('span','soon','בקרוב')); }
     platformsBox.appendChild(a);
   });
+  /* jump to the library, first in the row */
+  var libLink = el('a','social-pill lib-pill');
+  libLink.href = '#library';
+  libLink.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3.5-1 3 13.5-3.5 1z"/></svg>';
+  libLink.appendChild(document.createTextNode('לספריית הפרקים והעזרים'));
+  libLink.addEventListener('click', function(e){ var t=document.getElementById('library'); if(!t) return; e.preventDefault(); window.scrollTo({top:t.getBoundingClientRect().top+scrollY-150, behavior:'smooth'}); history.replaceState(null,'','#library'); });
+  platformsBox.insertBefore(libLink, platformsBox.firstChild);
 
   /* ---------- state ---------- */
   var MEDIA = [], sorted = [];
@@ -1045,6 +1547,9 @@ var FALLBACK_ROWS = [
   }
 
   function setData(rows){
+    var names = rows.map(function(r){ return String(r['שם הסרטון']||'').trim(); });
+    var extra = (typeof LOCAL_ROWS !== 'undefined' ? LOCAL_ROWS : []).filter(function(r){ return names.indexOf(r['שם הסרטון']) === -1; });
+    rows = extra.concat(rows);
     MEDIA = rows.map(rowToItem).filter(Boolean);
     sorted = sortItems(MEDIA);
     renderFeatured(); renderLibrary(); renderEpisodes();
@@ -1169,5 +1674,25 @@ var FALLBACK_ROWS = [
 })();
 </script>
 <script src="tracker.js" defer></script>
+<script>(function(){ // newsletter popup: appears once the reader is half way down, at most once in 14 days
+  var pop=document.getElementById('nlPop'); if(!pop) return;
+  var KEY='betlea-nl-pop', DAYS=14;
+  if(/[?&]popup/.test(location.search)){ try{ localStorage.removeItem(KEY); }catch(e){} setTimeout(function(){ window.dispatchEvent(new Event('nlforce')); },600); }
+  try{ var t=+localStorage.getItem(KEY); if(t && Date.now()-t < DAYS*864e5) return; }catch(e){}
+  var shown=false;
+  function open(){ if(shown) return; shown=true; pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }
+  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
+  document.getElementById('nlClose').addEventListener('click', close);
+  window.addEventListener('scroll', function(){ var h=document.documentElement; if((h.scrollTop+innerHeight)/h.scrollHeight > .55) open(); }, {passive:true});
+  setTimeout(open, 25000);
+  window.addEventListener('nlforce', open);
+  document.getElementById('newsletterForm').addEventListener('submit', function(){ setTimeout(function(){ if(document.getElementById('nlMsg').dataset.state==='ok'){ try{ localStorage.setItem(KEY, Date.now()+365*864e5); }catch(e){} setTimeout(close,2500); } },0); });
+})();</script>
+<script>(function(){ var pop=document.getElementById('nlPop'); if(!pop) return;
+  document.addEventListener('click', function(e){ if(pop.classList.contains('show') && !pop.contains(e.target)){ document.getElementById('nlClose').click(); } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && pop.classList.contains('show')) document.getElementById('nlClose').click(); });
+})();</script>
+<script src="a11y.js?v=4" defer></script>
+<script src="nav-memory.js?v=1"></script>
 </body>
 </html>
