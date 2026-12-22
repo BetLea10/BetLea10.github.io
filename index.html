@@ -1249,6 +1249,9 @@ html body #catalog .svc-body.is-open, html body #catalog .svc-body.is-short{max-
 html body .about-grid .about-card:has([data-t="h2-06"]) p{max-width:none !important; text-align:justify !important; text-align-last:right}
 @media (max-width:600px){ html body .about-grid .about-card:has([data-t="h2-06"]) p{text-align:start !important} }
 </style>
+<style>/* contact: newsletter box reaches the same height as the form, buttons on one line */
+@media (min-width:761px){html body #contact .contact-wrap > .contact-info{align-self:stretch !important; display:flex !important; flex-direction:column !important} html body #contact .contact-info .nl-side{flex:1 1 auto !important; display:flex !important; flex-direction:column !important} html body #contact .nl-side .nl-side-form{margin-top:auto !important}}
+</style>
 </head>
 <body>
 <header class="site">
