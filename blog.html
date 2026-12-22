@@ -926,6 +926,9 @@ html body header.site .brand-mark .bm-text{align-self:center !important}
 ::view-transition-group(bl-header), ::view-transition-old(bl-header), ::view-transition-new(bl-header){animation:none !important}
 </style>
 <style>/* dark mode option removed */ html body #themeToggle{display:none !important}</style>
+<style>/* solid top bar: no see-through blur, so scrolled content does not show as smudges */
+html body header.site{background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important}
+</style>
 </head>
 <body>
 

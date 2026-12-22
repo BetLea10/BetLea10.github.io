@@ -1252,6 +1252,9 @@ html body .about-grid .about-card:has([data-t="h2-06"]) p{max-width:none !import
 <style>/* contact: newsletter box reaches the same height as the form, buttons on one line */
 @media (min-width:761px){html body #contact .contact-wrap > .contact-info{align-self:stretch !important; display:flex !important; flex-direction:column !important} html body #contact .contact-info .nl-side{flex:1 1 auto !important; display:flex !important; flex-direction:column !important} html body #contact .nl-side .nl-side-form{margin-top:auto !important}}
 </style>
+<style>/* solid top bar: no see-through blur, so scrolled content does not show as smudges */
+html body header.site{background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important}
+</style>
 </head>
 <body>
 <header class="site">
