@@ -2359,5 +2359,24 @@ html body header.site nav.main-nav a.is-here{background:var(--surface-sage) !imp
   window.addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(pick);} },{passive:true});
   window.addEventListener('resize',pick); window.addEventListener('load',pick); pick();
 })();</script>
+<script>/* menu links: smooth scroll you can always see, also for short distances like "אודות" */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var t=document.getElementById(id); if(!t) return;
+    e.preventDefault();
+    var mt=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+    var from=scrollY, to=Math.max(0, Math.min(t.getBoundingClientRect().top+scrollY-mt, document.documentElement.scrollHeight-innerHeight));
+    var dist=Math.abs(to-from), dur=Math.min(1100, Math.max(700, dist*0.35)), t0=null;
+    var html=document.documentElement, prev=html.style.scrollBehavior; html.style.scrollBehavior='auto';
+    function step(ts){ if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/dur); scrollTo(0, from+(to-from)*ease(p)); if(p<1) requestAnimationFrame(step); else { html.style.scrollBehavior=prev; } }
+    requestAnimationFrame(step);
+    if(history.pushState) history.pushState(null,'','#'+id);
+  });
+})();
+</script>
 </body>
 </html>
