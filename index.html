@@ -2338,7 +2338,7 @@ html.wa-away body a.wa-float{opacity:0 !important; transform:translateY(16px) !i
 <script>(function(){var fb=document.querySelector('.footer-bottom'); if(!fb||!('IntersectionObserver' in window)) return; new IntersectionObserver(function(es){document.documentElement.classList.toggle('wa-away', es[0].isIntersecting);}).observe(fb);})();</script>
 <style>/* menu shows where you are while scrolling */
 html body header.site nav.main-nav a.is-here{background:var(--surface-sage) !important; color:var(--fg-on-sage) !important; border-color:var(--surface-sage) !important; border-radius:0 !important; box-shadow:none !important; transition:background .2s, color .2s}
-@media (hover:hover){ html body header.site nav.main-nav a[href]:not(.is-here):hover{background-color:#E4EFE9 !important; background-image:radial-gradient(ellipse 70% 85% at 28% 40%, rgba(127,174,152,.55), rgba(127,174,152,0) 70%), radial-gradient(ellipse 65% 80% at 74% 65%, rgba(127,174,152,.45), rgba(127,174,152,0) 72%), radial-gradient(ellipse 40% 55% at 60% 22%, rgba(215,124,132,.22), rgba(215,124,132,0) 70%), radial-gradient(ellipse 35% 50% at 12% 85%, rgba(2,85,55,.14), rgba(2,85,55,0) 70%) !important; border-color:transparent !important; border-radius:0 !important; box-shadow:none !important; color:#1F4D3B !important} }
+@media (hover:hover){ html body header.site nav.main-nav a[href]:not(.is-here):hover{background:color-mix(in srgb, var(--surface-sage) 60%, transparent) !important; background-image:none !important; color:var(--fg-on-sage) !important; border-color:transparent !important; border-radius:0 !important; box-shadow:none !important} }
 </style>
 <script>(function(){
   var links=[].slice.call(document.querySelectorAll('header.site nav.main-nav a[href^="#"]'));
