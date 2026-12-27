@@ -29,13 +29,16 @@
   css.textContent =
     '.ty-back{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(10,40,28,.45);opacity:0;transition:opacity .25s}' +
     '.ty-back.show{opacity:1}' +
-    '.ty-card{box-sizing:border-box;width:min(420px,100%);background:#fff;color:#1A211D;border-top:6px solid #D77C84;border-radius:20px;padding:30px 26px 26px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:translateY(14px) scale(.96);transition:transform .25s;font-family:Heebo,"Segoe UI",sans-serif}' +
+    '.ty-card{box-sizing:border-box;width:min(380px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:26px;padding:0 28px 30px;text-align:center;box-shadow:0 30px 60px -22px rgba(2,40,26,.55);transform:translateY(14px) scale(.96);transition:transform .25s;font-family:Heebo,"Segoe UI",sans-serif}' +
     '.ty-back.show .ty-card{transform:none}' +
-    '.ty-check{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#025537}' +
-    '.ty-card h2{margin:0 0 8px;font:700 1.6rem/1.3 Heebo,"Segoe UI",sans-serif;color:#025537;text-align:center}' +
-    '.ty-card p{margin:0 0 20px;font-size:1.1rem;line-height:1.6;color:#1A211D;text-align:center}' +
-    '.ty-card button{min-height:46px;padding:0 34px;border:0;border-radius:999px;background:#025537;color:#fff;font:600 1.05rem Heebo,"Segoe UI",sans-serif;cursor:pointer}' +
-    '.ty-card button:hover{background:#013D27}' +
+    '.ty-top{height:118px;margin:0 -28px;background:#B2CCC3;border-radius:0 0 50% 50%/0 0 34px 34px}' +
+    '.ty-owl{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:-64px auto 16px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -8px rgba(2,61,39,.35)}' +
+    '.ty-owl::before{content:"";width:50px;height:76px;background:var(--owl) center/contain no-repeat}' +
+    '.ty-card h2{margin:0;font:700 1.75rem/1.25 Heebo,"Segoe UI",sans-serif;color:#025537;text-align:center}' +
+    '.ty-card h2::after{content:"";display:block;width:54px;height:4px;margin:12px auto 0;border-radius:4px;background:#D77C84}' +
+    '.ty-card p{margin:10px 0 22px;font-size:1.1rem;line-height:1.6;color:#3D4B44;text-align:center}' +
+    '.ty-card button{min-height:44px;padding:0 32px;border:1.5px solid #025537;border-radius:999px;background:#fff;color:#025537;font:500 1rem Heebo,"Segoe UI",sans-serif;cursor:pointer}' +
+    '.ty-card button:hover{background:#025537;color:#fff}' +
     '.ty-card button:focus-visible{outline:3px solid #1979C9;outline-offset:3px}' +
     '@media (prefers-reduced-motion:reduce){.ty-back,.ty-card{transition:none}}';
   document.head.appendChild(css);
@@ -46,7 +49,7 @@
     back.className = 'ty-back';
     back.innerHTML =
       '<div class="ty-card" role="dialog" aria-modal="true" aria-labelledby="tyTitle" aria-describedby="tyText" dir="rtl">' +
-      '<span class="ty-check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+      '<div class="ty-top"></div><div class="ty-owl" aria-hidden="true"></div>' +
       '<h2 id="tyTitle"></h2><p id="tyText"></p><button type="button">סגירה</button></div>';
     back.querySelector('h2').textContent = title;
     back.querySelector('p').textContent = text;
