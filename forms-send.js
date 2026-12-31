@@ -8,7 +8,7 @@
  * כל עוד הכתובת ריקה, הטפסים עובדים כמו קודם ולא נשלח כלום.
  */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyLjOCYyE7olCk8XzJdrk7_WEq7W5HaMEQq-pQAq7s8bF7BPcBqBOhJupYWQ_G-FPjXgQ/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHGekmaPPQBJqi0zbf2b61teccjmM3XxD8YMTnsMKqmDQ5HQsu6DxyL6ZKp2FcrBSL/exec';
 
   if (ENDPOINT.indexOf('https://script.google.com/') !== 0) return;
 
