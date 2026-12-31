@@ -1850,7 +1850,6 @@ html body .footer-social > .icon-btn svg{display:block !important; width:18px !i
         <ul>
           <li><a href="privacy.html">מדיניות פרטיות</a></li>
           <li><a href="accessibility.html">הצהרת נגישות</a></li>
-          <li><a href="https://script.google.com/macros/s/AKfycbynrq9yw-S97AJakOZQRYsAsQhNpYMcGb4jYK24lkiQ9AVZx9uVrSseygm3cjcqlBxmyQ/exec" target="_blank" rel="noopener nofollow">כניסה לניהול</a></li>
         </ul>
       </div>
     </div>
@@ -2330,7 +2329,7 @@ html body .footer-social > .icon-btn svg{display:block !important; width:18px !i
   var shown=false;
   function sideVisible(){ var b=document.querySelector('#contact .nl-side'); if(!b) return false; var r=b.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0; }
   function open(e){ if(shown) return; if(!(e && e.type==='nlforce') && sideVisible()) return; shown=true; pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }
-  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
+  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ if(!(+localStorage.getItem(KEY) > Date.now())) localStorage.setItem(KEY, Date.now()); }catch(e){} }
   document.getElementById('nlClose').addEventListener('click', close);
   var st; window.addEventListener('scroll', function(){ clearTimeout(st); st=setTimeout(function(){ var h=document.documentElement; if((h.scrollTop+innerHeight)/h.scrollHeight > .55) open(); }, 500); }, {passive:true});
   setTimeout(open, 25000);
@@ -2347,6 +2346,59 @@ html body .footer-social > .icon-btn svg{display:block !important; width:18px !i
     m.textContent='נרשמת בהצלחה. בגרסה הסופית נחבר שירות תפוצה שישלח עדכונים אוטומטית.'; m.dataset.state='ok'; f.reset();
     try{ localStorage.setItem('betlea-nl-pop', Date.now()+365*864e5); }catch(err){} });
 })();</script>
+<script>
+/* ===== עדכונים מהגיליון: הלשונית "עדכונים" =====
+   עמודות: סוג | כותרת | מועד | מיקום | מחיר | קישור הרשמה | תיאור | להציג
+   כל עוד אין בה שורות, מוצג המשפט הקבוע. */
+(function(){
+  "use strict";
+  var ID = '1PkbNJlUhV2qA5PhtqUy8Xoz7P-tOm0KsC6iUc88UCkA', TAB = 'עדכונים';
+  var note = document.querySelector('#updates .empty-state');
+  if(!note || !window.fetch){ return; }
+  function clean(v){ return String(v == null ? '' : v).trim(); }
+  function el(tag, cls, text){ var n = document.createElement(tag); if(cls){ n.className = cls; } if(text){ n.textContent = text; } return n; }
+  function parseCSV(text){
+    var rows = [], row = [], cell = '', q = false;
+    for(var i = 0; i < text.length; i++){
+      var c = text[i];
+      if(q){ if(c === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else { q = false; } } else { cell += c; } }
+      else if(c === '"'){ q = true; }
+      else if(c === ','){ row.push(cell); cell = ''; }
+      else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n'){ i++; } row.push(cell); rows.push(row); row = []; cell = ''; }
+      else { cell += c; }
+    }
+    if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  fetch('https://docs.google.com/spreadsheets/d/' + ID + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(TAB) + '&t=' + Date.now())
+    .then(function(r){ if(!r.ok){ throw new Error(r.status); } return r.text(); })
+    .then(function(txt){
+      var all = parseCSV(txt), head = (all[0] || []).map(clean);
+      if(head.indexOf('כותרת') === -1 || head.indexOf('מועד') === -1){ return; }
+      var items = all.slice(1).map(function(r){ var o = {}; head.forEach(function(h, k){ o[h] = clean(r[k]); }); return o; })
+        .filter(function(o){ return o['כותרת'] && o['להציג'] !== 'לא'; }).reverse();
+      if(!items.length){ return; }
+      var grid = el('div','upd-grid'); grid.style.marginTop = '28px';
+      items.forEach(function(o){
+        var c = el('article','upd-card'), m = el('div','upd-meta');
+        if(o['סוג']){ m.appendChild(el('span','upd-tag', o['סוג'])); }
+        if(o['מועד']){ m.appendChild(el('span','upd-date', o['מועד'])); }
+        c.appendChild(m);
+        c.appendChild(el('h3','', o['כותרת']));
+        if(o['תיאור']){ var d = el('p','', o['תיאור']); d.style.whiteSpace = 'pre-line'; c.appendChild(d); }
+        var extra = [o['מיקום'], o['מחיר']].filter(Boolean).join(' · ');
+        if(extra){ var x = el('p','', extra); x.style.flex = 'none'; c.appendChild(x); }
+        if(/^https?:\/\//i.test(o['קישור הרשמה'])){
+          var a = el('a','upd-link','לפרטים ←'); a.href = o['קישור הרשמה']; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
+        }
+        grid.appendChild(c);
+      });
+      note.parentNode.insertBefore(grid, note);
+      note.hidden = true; note.style.display = 'none';
+    })
+    .catch(function(){ /* the fixed sentence stays */ });
+})();
+</script>
 <script src="a11y.js?v=4" defer></script>
 <script src="nav-memory.js?v=1"></script>
 <style>/* WhatsApp steps aside at the very bottom so it doesn't cover the phone and email */

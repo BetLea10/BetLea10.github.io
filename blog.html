@@ -1056,7 +1056,6 @@ html body .footer-social > .icon-btn svg{display:block !important; width:18px !i
         <ul>
           <li><a href="privacy.html">מדיניות פרטיות</a></li>
           <li><a href="accessibility.html">הצהרת נגישות</a></li>
-          <li><a href="https://script.google.com/macros/s/AKfycbynrq9yw-S97AJakOZQRYsAsQhNpYMcGb4jYK24lkiQ9AVZx9uVrSseygm3cjcqlBxmyQ/exec" target="_blank" rel="noopener nofollow">כניסה לניהול</a></li>
         </ul>
       </div>
     </div>
@@ -1362,7 +1361,7 @@ var BLOG_TAB = 'בלוג';
   try{ var t=+localStorage.getItem(KEY); if(t && Date.now()-t < DAYS*864e5) return; }catch(e){}
   var shown=false;
   function open(){ if(shown) return; shown=true; pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }
-  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
+  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ if(!(+localStorage.getItem(KEY) > Date.now())) localStorage.setItem(KEY, Date.now()); }catch(e){} }
   document.getElementById('nlClose').addEventListener('click', close);
   window.addEventListener('scroll', function(){ var h=document.documentElement; if((h.scrollTop+innerHeight)/h.scrollHeight > .55) open(); }, {passive:true});
   setTimeout(open, 25000);

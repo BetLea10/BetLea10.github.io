@@ -1177,7 +1177,6 @@ html body .footer-social > .icon-btn svg{display:block !important; width:18px !i
         <ul>
           <li><a href="privacy.html">מדיניות פרטיות</a></li>
           <li><a href="accessibility.html">הצהרת נגישות</a></li>
-          <li><a href="https://script.google.com/macros/s/AKfycbynrq9yw-S97AJakOZQRYsAsQhNpYMcGb4jYK24lkiQ9AVZx9uVrSseygm3cjcqlBxmyQ/exec" target="_blank" rel="noopener nofollow">כניסה לניהול</a></li>
         </ul>
       </div>
     </div>
@@ -1208,11 +1207,20 @@ var PLATFORMS = {
 };
 
 /* גיבוי: מוצג רק אם הגיליון לא נטען (למשל בלי אינטרנט) */
-/* פרקים שעדיין אין בגיליון. כשאביחי יוסיף אותם לגיליון - למחוק מכאן */
+/* הפרקים מיוטיוב. פרק שנמצא גם בגיליון מוצג לפי הגיליון, ומכאן מושלמים רק תאים ריקים */
 var LOCAL_ROWS = [
-  {'מספר':'10', 'שם הסרטון':'ריבוי אינטליגנציות',
-   'תקציר':'', 'קישור ליוטיוב':'https://www.youtube.com/watch?v=76B3JgaS40Y', 'תמונה מייצגת':'', 'תאריך':'',
-   'סוג':'פודקאסט', 'קהל':'קהל רחב, אנשי חינוך, הורים', 'קישור נוסף':'', 'פרק השבוע':'כן', 'להציג':'כן'}
+  {"מספר": "12", "שם הסרטון": "פרופסיה ומעמד המורה", "תקציר": "מהי ״פרופסיה״? כיצד היא נקשרת למעמד המורה בישראל? מה על הציבור הישראלי ועל אנשי החינוך לעשות כדי לשפר את מעמד המורים ואת תדמיתה המקצועית של ההוראה בישראל?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=i5G0IwnZrf0", "תאריך": "29/12/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "כן", "להציג": "כן"},
+  {"מספר": "11", "שם הסרטון": "הכשרה והתפתחות מקצועית", "תקציר": "איזו דמות יש להכשרה בהוראה בישראל? אילו כלים צריכים להינתן למורים כדי לעמוד במשימה המורכבת של החינוך-הוראה הממסדיים? מהו השינוי הנדרש ובאחריותו של מי?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=ThtBbNjbeQg", "תאריך": "22/12/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "10", "שם הסרטון": "ריבוי אינטליגנציות", "תקציר": "מהי תיאורית ״האינטליגנציות המרובות״? מהי חשיבותה בחינוך הממסדי והביתי? כיצד היא נקשרת לדיפרנציאליות ולהזדמנות שווה בלמידה?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=76B3JgaS40Y", "תאריך": "15/12/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "9", "שם הסרטון": "קירוב תלמידים אל הנורמה", "תקציר": "מה בין ״צמצום פערים״ ל״קירוב אל הנורמה״? איזו גישה יש להעדיף בעבודה עם אוכלוסיות מוחלשות? ואיך נקשר המושג ״הזדמנות שווה בלמידה״ לנושא?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=qdgETSGVwrA", "תאריך": "08/12/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "8", "שם הסרטון": "הוראה מבוססת מיומנויות", "תקציר": "מהי ״פדגוגיה של מיומנויות״? מדוע חשוב לעבור מ״מתן דגים״ ל״מתן חכות״? ומהם הגורמים המנבאים הצלחה בחיים הבוגרים?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=5rCYgLsq6Kk", "תאריך": "01/12/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "7", "שם הסרטון": "החיפוש אחר הרוח", "תקציר": "מהי ״רוח״? מדוע חשובה הרוח כל כך לעתידו של האדם ולחוסן של החברה בה הוא חי? אילו פעולות ניתן לקיים בבית ובבתי הספר כדי לקדם את הרוח?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=XNgfpprXhA8", "תאריך": "24/11/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "6", "שם הסרטון": "משמעת ומשמעות", "תקציר": "למה מתכוון המשפט ״כל בעית משמעת היא בעיה של משמעות״? כיצד יוצרים משמעות אצל ילדים ותלמידים? ומה עשויה מערכת החינוך לעשות כדי להיות משמעותית עבור תלמידיה?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=n35xjMrNSyo", "תאריך": "17/11/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "5", "שם הסרטון": "מצוינות והצטיינות", "תקציר": "מה ההבדל בין מצוינות להצטיינות? כיצד העידוד להצטיינות נקשר להיסטוריה של היהודים? ואיזו תרומה תביא איתה הכשרה במצוינות?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=utFOyXDQnuM", "תאריך": "10/11/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "4", "שם הסרטון": "מעגל ההדרה", "תקציר": "כיצד נראית הדרה בחינוך? אילו גורמים מביאים להדרה? ומה על המערכת לעשות כדי לחזק את החוסן הפרופסיונלי?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=7i4MgmKr-_U", "תאריך": "03/11/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "3", "שם הסרטון": "סטנדרטים", "תקציר": "מהם סטנדרטים? מהי תמונת המצב במערכת החינוך ובציבור הישראלי בנוגע אליהם? ומה צריכה מערכת החינוך ללמוד מבית החולים ״שיבא״ ומ״קפה איטליה״?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=FTK0LufFMDw", "תאריך": "27/10/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "2", "שם הסרטון": "למהות המושג חינוך", "תקציר": "מהי ההגדרה של חינוך? מהו ״חינוך ראוי״? ומדוע עלינו להתעקש לשמור על מערכת החינוך טהורה, זכה וחפה מ״לכלוך״?", "קישור ליוטיוב": "https://www.youtube.com/watch?v=0SFBIhdfb-E", "תאריך": "20/10/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"},
+  {"מספר": "1", "שם הסרטון": "להיוולד בישראל", "תקציר": "", "קישור ליוטיוב": "https://www.youtube.com/watch?v=pilbAye8G4U", "תאריך": "12/10/2026", "סוג": "פודקאסט", "קהל": "קהל רחב, אנשי חינוך, הורים", "פרק השבוע": "", "להציג": "כן"}
 ];
 
 var FALLBACK_ROWS = [
@@ -1420,7 +1428,7 @@ var FALLBACK_ROWS = [
   /* ---------- featured ---------- */
   function renderFeatured(){
     featBox.innerHTML = '';
-    var featured = MEDIA.filter(function(m){ return m.featured; })[0] || sorted[0];
+    var featured = sorted.filter(function(m){ return m.featured; })[0] || sorted[0];
     if(!featured){
       var emptyF = el('div','empty-state','הפרק הראשון בדרך. כאן יופיע בכל שבוע הפרק העדכני.');
       emptyF.style.gridColumn = '1/-1'; featBox.appendChild(emptyF); return;
@@ -1559,7 +1567,14 @@ var FALLBACK_ROWS = [
 
   function setData(rows){
     var names = rows.map(function(r){ return String(r['שם הסרטון']||'').trim(); });
-    var extra = (typeof LOCAL_ROWS !== 'undefined' ? LOCAL_ROWS : []).filter(function(r){ return names.indexOf(r['שם הסרטון']) === -1; });
+    var ids = rows.map(function(r){ return youtubeId(r['קישור ליוטיוב']); }).filter(Boolean);
+    var extra = (typeof LOCAL_ROWS !== 'undefined' ? LOCAL_ROWS : []).filter(function(r){ return names.indexOf(r['שם הסרטון']) === -1 && ids.indexOf(youtubeId(r['קישור ליוטיוב'])) === -1; });
+    rows.forEach(function(r){ /* fill only the cells the sheet left empty */
+      (typeof LOCAL_ROWS !== 'undefined' ? LOCAL_ROWS : []).forEach(function(l){
+        if(l['שם הסרטון'] !== String(r['שם הסרטון']||'').trim()){ return; }
+        ['תקציר','קישור ליוטיוב','תאריך'].forEach(function(k){ if(!String(r[k]||'').trim()){ r[k] = l[k]; } });
+      });
+    });
     rows = extra.concat(rows);
     MEDIA = rows.map(rowToItem).filter(Boolean);
     sorted = sortItems(MEDIA);
@@ -1692,7 +1707,7 @@ var FALLBACK_ROWS = [
   try{ var t=+localStorage.getItem(KEY); if(t && Date.now()-t < DAYS*864e5) return; }catch(e){}
   var shown=false;
   function open(){ if(shown) return; shown=true; pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('show'); }); }
-  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
+  function close(){ pop.classList.remove('show'); setTimeout(function(){ pop.hidden=true; },350); try{ if(!(+localStorage.getItem(KEY) > Date.now())) localStorage.setItem(KEY, Date.now()); }catch(e){} }
   document.getElementById('nlClose').addEventListener('click', close);
   window.addEventListener('scroll', function(){ var h=document.documentElement; if((h.scrollTop+innerHeight)/h.scrollHeight > .55) open(); }, {passive:true});
   setTimeout(open, 25000);
